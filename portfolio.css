@@ -1143,6 +1143,15 @@ p {
     will-change: transform;
 }
 
+.aurora-orb-1 {
+    width: 460px;
+    height: 460px;
+    top: -120px;
+    left: -100px;
+    background: radial-gradient(circle, var(--bg-mesh-1), transparent 70%);
+    animation: auroraDriftOne 18s ease-in-out infinite alternate;
+}
+
 /* --- Scroll Progress Bar --- */
 
 .scroll-progress {
