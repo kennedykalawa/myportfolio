@@ -776,9 +776,9 @@ p {
 }
 
 .service-card {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(0, 255, 255, 0.14);
-    border-top: 3px solid aqua;
+    background: var(--surface);
+    border: 1px solid var(--accent-border);
+    border-top: 3px solid var(--accent);
     border-radius: 14px;
     padding: 24px;
     transition: transform 0.3s ease, border-color 0.3s ease;
@@ -786,11 +786,11 @@ p {
 
 .service-card:hover {
     transform: translateY(-6px);
-    border-color: aqua;
+    border-color: var(--accent);
 }
 
 .service-card h3 {
-    color: aqua;
+    color: var(--accent);
     font-size: 1.15rem;
     margin-bottom: 10px;
     display: flex;
