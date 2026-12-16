@@ -28,6 +28,14 @@ function initMobileMenu() {
             toggle.setAttribute("aria-expanded", "false");
         }
     });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && nav.classList.contains("open")) {
+            nav.classList.remove("open");
+            toggle.setAttribute("aria-expanded", "false");
+            toggle.focus();
+        }
+    });
 }
 
 function initProjectFilters() {
@@ -65,8 +73,12 @@ function initProjectFilters() {
 
     filterButtons.forEach((btn) => {
         btn.addEventListener("click", () => {
-            filterButtons.forEach((item) => item.classList.remove("active"));
+            filterButtons.forEach((item) => {
+                item.classList.remove("active");
+                item.setAttribute("aria-pressed", "false");
+            });
             btn.classList.add("active");
+            btn.setAttribute("aria-pressed", "true");
             activeCategory = btn.dataset.filter || "all";
             applyFilters();
         });
