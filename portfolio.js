@@ -6,6 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initMobileMenu();
     initScrollProgress();
     initCardSpotlight();
+    initRoleRotator();
     initProjectFilters();
     initProjectModal();
     initScrollReveal();
@@ -89,10 +90,56 @@ function initProjectFilters() {
     });
 
     if (searchInput) {
+        const params = new URLSearchParams(window.location.search);
+        const initialQuery = params.get("q");
+        if (initialQuery) {
+            searchInput.value = initialQuery;
+        }
         searchInput.addEventListener("input", applyFilters);
     }
 
     applyFilters();
+}
+
+function initRoleRotator() {
+    const el = document.getElementById("role-rotator");
+    if (!el) return;
+
+    const roles = [
+        "Full-Stack Web Developer",
+        "Flutter Mobile Builder",
+        "Backend & Database Engineer",
+        "Java & C Systems Crafter"
+    ];
+    let roleIdx = 0;
+    let charIdx = 0;
+    let deleting = false;
+
+    function tick() {
+        const current = roles[roleIdx];
+        if (!deleting) {
+            charIdx += 1;
+            el.textContent = current.slice(0, charIdx);
+            if (charIdx === current.length) {
+                deleting = true;
+                setTimeout(tick, 1700);
+                return;
+            }
+            setTimeout(tick, 65);
+        } else {
+            charIdx -= 1;
+            el.textContent = current.slice(0, charIdx);
+            if (charIdx === 0) {
+                deleting = false;
+                roleIdx = (roleIdx + 1) % roles.length;
+                setTimeout(tick, 320);
+                return;
+            }
+            setTimeout(tick, 35);
+        }
+    }
+
+    tick();
 }
 
 function initProjectModal() {
