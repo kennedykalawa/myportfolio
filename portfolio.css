@@ -208,22 +208,22 @@ body {
 .nav-tags a {
     text-decoration: none;
     text-transform: uppercase;
-    color: white;
+    color: var(--text-main);
     font-size: 14px;
     font-weight: 600;
     transition: 0.3s;
 }
 
 .nav-tags a.active {
-    color: aqua;
-    text-shadow: 0 0 10px aqua;
-    border-bottom: 2px solid aqua;
+    color: var(--accent);
+    text-shadow: 0 0 10px var(--accent-soft);
+    border-bottom: 2px solid var(--accent);
     padding-bottom: 2px;
 }
 
 .nav-tags a:hover {
-    color: aqua;
-    text-shadow: 0 0 10px aqua;
+    color: var(--accent);
+    text-shadow: 0 0 10px var(--accent-soft);
 }
 
 /* Hero Content */
