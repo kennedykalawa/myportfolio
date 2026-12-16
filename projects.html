@@ -291,8 +291,11 @@
                 </div>
             </div>
 
-            <div class="project-card" data-category="frontend">
+            <div class="project-card" data-category="frontend"
+                 data-summary="Meme Board is an interactive browser meme generator where users paste an image link, add custom text overlays, and preview memes live."
+                 data-features="Instant image loading from any pasted image URL|Live top/bottom text overlay via DOM manipulation|Zero-dependency HTML5, CSS3, and vanilla JavaScript">
                 <div class="project-img-placeholder">
+                    <!-- IMAGE PREVIEW SLOT: <img src="./assets/projects/meme-board.png" alt="Meme Board preview"> -->
                     <div class="project-banner-icon"><i data-lucide="sparkles"></i></div>
                     <span class="project-banner-label">Interactive Generator</span>
                     <span class="project-category-badge">Frontend &amp; Tools</span>
@@ -307,12 +310,22 @@
                         <a href="https://github.com/kennedykalawa/meme-board" target="_blank" rel="noopener noreferrer" class="btn-link">
                             <i data-lucide="github"></i> GitHub
                         </a>
+                        <!-- ADD LIVE URL HERE -->
+                        <a href="#" class="btn-link muted" aria-disabled="true">
+                            <i data-lucide="globe"></i> Live (Soon)
+                        </a>
+                        <button type="button" class="details-btn">
+                            <i data-lucide="info"></i> Details
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <div class="project-card" data-category="fullstack">
+            <div class="project-card" data-category="fullstack"
+                 data-summary="Backend-Hackthon-Feb is a collaborative team hackathon notes application built with Python and server-rendered HTML templates."
+                 data-features="Python backend routing and note management in notesapp.py|Server-rendered HTML templates for creating and viewing notes|Built in a multi-developer hackathon team workflow">
                 <div class="project-img-placeholder">
+                    <!-- IMAGE PREVIEW SLOT: <img src="./assets/projects/notes-app.png" alt="Hackathon Notes App preview"> -->
                     <div class="project-banner-icon"><i data-lucide="notebook-pen"></i></div>
                     <span class="project-banner-label">Python + Templates</span>
                     <span class="project-category-badge">Full-Stack</span>
@@ -327,6 +340,13 @@
                         <a href="https://github.com/kennedykalawa/Backend-Hackthon-Feb" target="_blank" rel="noopener noreferrer" class="btn-link">
                             <i data-lucide="github"></i> GitHub
                         </a>
+                        <!-- ADD LIVE URL HERE -->
+                        <a href="#" class="btn-link muted" aria-disabled="true">
+                            <i data-lucide="globe"></i> Live (Soon)
+                        </a>
+                        <button type="button" class="details-btn">
+                            <i data-lucide="info"></i> Details
+                        </button>
                     </div>
                 </div>
             </div>
@@ -342,6 +362,23 @@
             </a>
         </div>
     </main>
+
+    <div id="project-modal-backdrop" class="project-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="project-modal">
+            <button type="button" id="modal-close" class="modal-close" aria-label="Close project details">
+                <i data-lucide="x"></i>
+            </button>
+            <div id="modal-preview-wrap" class="modal-preview-wrap hidden">
+                <img id="modal-preview-img" src="" alt="Project preview">
+            </div>
+            <span id="modal-category" class="modal-category"></span>
+            <h3 id="modal-title"></h3>
+            <p id="modal-summary"></p>
+            <ul id="modal-features" class="modal-features"></ul>
+            <div id="modal-stack" class="tech-stack"></div>
+            <div id="modal-links" class="project-links"></div>
+        </div>
+    </div>
 
     <button id="back-to-top" class="back-to-top" aria-label="Back to top">
         <i data-lucide="arrow-up"></i>
