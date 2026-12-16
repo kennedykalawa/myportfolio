@@ -29,6 +29,17 @@ function initLiveBackground() {
         <span class="aurora-orb aurora-orb-2"></span>
     `;
     document.body.prepend(aurora);
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const canvas = document.createElement("canvas");
+    canvas.id = "live-bg-canvas";
+    canvas.className = "live-bg-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.prepend(canvas);
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 }
 
 function initMobileMenu() {
