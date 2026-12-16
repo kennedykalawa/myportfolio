@@ -653,6 +653,110 @@ p {
     color: aqua;
 }
 
+/* --- About Timeline & What I Build --- */
+
+.services-section,
+.timeline-section {
+    padding: 40px 8%;
+}
+
+.subsection-title {
+    font-size: 1.8rem;
+    margin-bottom: 24px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.subsection-title svg {
+    width: 24px;
+    height: 24px;
+    color: aqua;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.service-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(0, 255, 255, 0.14);
+    border-top: 3px solid aqua;
+    border-radius: 14px;
+    padding: 24px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    border-color: aqua;
+}
+
+.service-card h3 {
+    color: aqua;
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.service-card p {
+    font-size: 0.94rem;
+    margin-bottom: 0;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 26px;
+    border-left: 2px solid rgba(0, 255, 255, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.timeline-item {
+    position: relative;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(0, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 20px 24px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -35px;
+    top: 24px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: aqua;
+    border: 3px solid #0a192f;
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.6);
+}
+
+.timeline-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: aqua;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.timeline-item h3 {
+    font-size: 1.12rem;
+    color: white;
+    margin-bottom: 6px;
+}
+
+.timeline-item p {
+    font-size: 0.93rem;
+    margin-bottom: 0;
+}
+
 /* --- Project Filter & Search Controls --- */
 
 .projects-controls {
