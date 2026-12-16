@@ -2184,4 +2184,38 @@ p {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
+    .scroll-progress {
+        transition: none;
+    }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: #ffffff !important;
+        color: #111827 !important;
+    }
+    .hero-section1,
+    .menu-toggle,
+    .nav-actions,
+    .scroll-progress,
+    .back-to-top,
+    .projects-controls,
+    .cta-box,
+    .toast,
+    .cmd-backdrop,
+    .project-modal-backdrop {
+        display: none !important;
+    }
+    .project-card,
+    .skill-card,
+    .service-card,
+    .info-card,
+    .timeline-item {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
 }
