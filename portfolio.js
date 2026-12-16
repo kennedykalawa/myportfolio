@@ -203,7 +203,10 @@ function initProjectModal() {
     const stackEl = document.getElementById("modal-stack");
     const linksEl = document.getElementById("modal-links");
 
-    function openModal(card) {
+    let lastTrigger = null;
+
+    function openModal(card, triggerEl) {
+        lastTrigger = triggerEl || document.activeElement;
         const title = card.querySelector("h3")?.textContent || "";
         const category = card.querySelector(".project-category-badge")?.textContent || "";
         const summary = card.dataset.summary || card.querySelector(".project-info p")?.textContent || "";
@@ -243,25 +246,31 @@ function initProjectModal() {
         }
 
         backdrop.classList.add("open");
+        backdrop.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
+        if (closeBtn) closeBtn.focus();
     }
 
     function closeModal() {
         backdrop.classList.remove("open");
+        backdrop.setAttribute("aria-hidden", "true");
         document.body.style.overflow = "";
+        if (lastTrigger && typeof lastTrigger.focus === "function") {
+            lastTrigger.focus();
+        }
     }
 
     document.querySelectorAll(".details-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
             const card = btn.closest(".project-card");
-            if (card) openModal(card);
+            if (card) openModal(card, btn);
         });
     });
 
     document.querySelectorAll(".project-img-placeholder[data-preview]").forEach((preview) => {
         preview.addEventListener("click", () => {
             const card = preview.closest(".project-card");
-            if (card) openModal(card);
+            if (card) openModal(card, preview);
         });
     });
 
