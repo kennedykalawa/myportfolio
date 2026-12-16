@@ -89,6 +89,27 @@ function initLiveBackground() {
         mouse.x = -9999;
         mouse.y = -9999;
     });
+
+    function updateParticles() {
+        for (const p of particles) {
+            const dx = p.x - mouse.x;
+            const dy = p.y - mouse.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist > 0 && dist < 110) {
+                const force = (110 - dist) / 110;
+                p.x += (dx / dist) * force * 0.9;
+                p.y += (dy / dist) * force * 0.9;
+            }
+
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x < -10) p.x = width + 10;
+            if (p.x > width + 10) p.x = -10;
+            if (p.y < -10) p.y = height + 10;
+            if (p.y > height + 10) p.y = -10;
+        }
+    }
 }
 
 function initMobileMenu() {
