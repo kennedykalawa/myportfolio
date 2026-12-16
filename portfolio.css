@@ -400,6 +400,8 @@ p {
     width: 100%;
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
     margin-top: 20px;
 }
 
