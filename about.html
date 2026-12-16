@@ -17,13 +17,18 @@
 </head>
 <body>
     <header class="hero-section1">
-        <img src="./Logo(with scale slogan)edited.jpg" alt="mylogo" class="mylogo">
-        <p class="p1">Kennedy Mwiti Kalawa</p>
+        <a href="./index.html" class="brand-group">
+            <img src="./Logo(with scale slogan)edited.jpg" alt="KTEC logo" class="mylogo">
+            <p class="p1">Kennedy Mwiti Kalawa</p>
+        </a>
+        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <i data-lucide="menu"></i>
+        </button>
         <nav class="nav-tags">
             <a href="./index.html">Home</a>
-            <a href="#" class="active">About</a>
+            <a href="./about.html" class="active">About</a>
             <a href="./skills.html">Skills</a>
-            <a href="./projects.html">Project</a>
+            <a href="./projects.html">Projects</a>
             <a href="./contacts.html">Contacts</a>
         </nav>
     </header>
@@ -31,36 +36,44 @@
     <main class="section2 about-layout">
         <div class="me">
             <h2 class="name-gradient">About Me</h2>
-            <p>I’m Kennedy Mwiti Kalawa, a software developer driven by curiosity and creativity — passionate about building real-world solutions that make an impact.</p>
-            <p>I specialize in full-stack web development and AI-powered systems, focusing on creating intelligent, secure, and scalable applications. I love turning raw ideas into working products — fast.</p>
+            <p>I’m Kennedy Mwiti Kalawa, a software developer driven by curiosity and practical problem-solving — passionate about building real-world systems that make an impact.</p>
+            <p>I work across full-stack web development (PHP, Node.js, MySQL), cross-platform mobile apps with Flutter, and backend services in Java, Python, and C. I enjoy turning complex requirements into clean, working products.</p>
         </div>
         
         <div class="my-img">
             <div class="img-frame">
-                <img src="./me.jpeg" alt="Kennedy">
+                <img src="./me.jpeg" alt="Kennedy Mwiti Kalawa">
             </div>
         </div>
     </main>
 
     <section class="extra-info">
         <div class="info-card">
-            <h3>🌍 What I Believe</h3>
+            <h3 class="card-heading-icon"><i data-lucide="compass"></i> What I Believe</h3>
             <p>“Technology isn’t just about code — it’s about creating solutions that empower people and spark progress.”</p>
         </div>
 
         <div class="info-card">
-            <h3>⚡ Current Focus</h3>
+            <h3 class="card-heading-icon"><i data-lucide="zap"></i> Current Focus</h3>
             <ul>
-                <li>Full-Stack Web Development</li>
-                <li>AI & Automation</li>
-                <li>Secure System Design</li>
-                <li>Open Source Contributions</li>
+                <li>Full-Stack Web Applications (PHP, Express, MySQL)</li>
+                <li>Cross-Platform Mobile Development (Flutter)</li>
+                <li>Relational Database Design &amp; Stored Procedures</li>
+                <li>Containerized Deployments with Docker</li>
             </ul>
         </div>
 
         <div class="cta-box">
-            <a href="./skills.html" class="btn btn-primary">Check Out My Skills</a>
+            <a href="./skills.html" class="btn btn-primary">
+                <i data-lucide="code-2" class="icon-inline"></i> Check Out My Skills
+            </a>
         </div>
     </section>
+
+    <footer class="site-footer">
+        <p>© 2026 Kennedy Mwiti Kalawa. Built with passion and code.</p>
+    </footer>
+
+    <script src="./portfolio.js"></script>
 </body>
 </html>
