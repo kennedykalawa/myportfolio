@@ -17,13 +17,18 @@
 </head>
 <body>
     <header class="hero-section1">
-        <img src="./Logo(with scale slogan)edited.jpg" alt="mylogo" class="mylogo">
-        <p class="p1">Kennedy Mwiti Kalawa</p>
+        <a href="./index.html" class="brand-group">
+            <img src="./Logo(with scale slogan)edited.jpg" alt="KTEC logo" class="mylogo">
+            <p class="p1">Kennedy Mwiti Kalawa</p>
+        </a>
+        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <i data-lucide="menu"></i>
+        </button>
         <nav class="nav-tags">
             <a href="./index.html">Home</a>
             <a href="./about.html">About</a>
-            <a href="#" class="active">Skills</a>
-            <a href="./projects.html">Project</a>
+            <a href="./skills.html" class="active">Skills</a>
+            <a href="./projects.html">Projects</a>
             <a href="./contacts.html">Contacts</a>
         </nav>
     </header>
@@ -33,44 +38,52 @@
         
         <div class="skills-grid">
             <div class="skill-card">
-                <h3>💻 Core Languages</h3>
-                <p class="tech-tags">Python, Javascript, Typescript, C, C++</p>
-                <p>Writing clean, efficient, and maintainable code for web and system-level projects.</p>
+                <h3 class="card-heading-icon"><i data-lucide="code"></i> Core Languages</h3>
+                <p class="tech-tags">PHP, Java, Dart, Python, JavaScript, TypeScript, C, C++</p>
+                <p>Writing clean, maintainable code across web backends, cross-platform mobile apps, and systems utilities.</p>
             </div>
     
             <div class="skill-card">
-                <h3>📚 Frameworks & Libraries</h3>
-                <p class="tech-tags">Flask, NumPy, Nodejs</p>
-                <p>Building full-stack web applications and performing data manipulation.</p>
+                <h3 class="card-heading-icon"><i data-lucide="layers"></i> Frameworks &amp; Platforms</h3>
+                <p class="tech-tags">Flutter, Express.js, Flask, Node.js</p>
+                <p>Building responsive full-stack web apps, REST APIs, and multi-target Flutter interfaces.</p>
             </div>
     
             <div class="skill-card">
-                <h3>🗄️ Databases</h3>
-                <p class="tech-tags">SQLite, MySQL, PostgreSQL</p>
-                <p>Designing and managing reliable relational databases for dynamic apps.</p>
+                <h3 class="card-heading-icon"><i data-lucide="database"></i> Databases &amp; Modeling</h3>
+                <p class="tech-tags">MySQL, MariaDB, PostgreSQL, SQLite, PDO</p>
+                <p>Designing 3NF relational schemas, triggers, stored procedures, views, and indexed queries.</p>
             </div>
     
             <div class="skill-card">
-                <h3>🛠️ Tools & Technologies</h3>
-                <p class="tech-tags">Git, Docker, Linux</p>
-                <p>Version control, containerization, and Linux-based deployment.</p>
+                <h3 class="card-heading-icon"><i data-lucide="wrench"></i> DevOps &amp; Tools</h3>
+                <p class="tech-tags">Docker, Docker Compose, Git, GitHub, Linux</p>
+                <p>Containerized local/cloud environments, version control workflows, and Linux-based tooling.</p>
             </div>
         </div>
 
         <div class="soft-skills-section">
-            <h2>🧠 Professional Soft Skills</h2>
+            <h2 class="card-heading-icon"><i data-lucide="brain"></i> Professional Soft Skills</h2>
             <div class="info-card">
                 <ul>
                     <li><strong>Rapid Prototyping:</strong> Transforming ideas into working solutions efficiently.</li>
-                    <li><strong>Collaboration:</strong> Contributing effectively in fast-paced project teams.</li>
-                    <li><strong>Adaptability:</strong> Embracing new technologies with curiosity.</li>
+                    <li><strong>Team Collaboration:</strong> Shipping semester and hackathon builds across frontend, backend, and DB roles.</li>
+                    <li><strong>Adaptability:</strong> Picking up new stacks and debugging unfamiliar systems quickly.</li>
                 </ul>
             </div>
         </div>
 
         <div class="cta-box">
-             <a href="./index.html" class="btn btn-secondary">🏠 Back to Home</a>
+             <a href="./projects.html" class="btn btn-primary">
+                <i data-lucide="folder-git-2" class="icon-inline"></i> View My Projects
+             </a>
         </div>
     </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Kennedy Mwiti Kalawa. Built with passion and code.</p>
+    </footer>
+
+    <script src="./portfolio.js"></script>
 </body>
 </html>
