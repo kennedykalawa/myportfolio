@@ -130,6 +130,15 @@ function initLiveBackground() {
             }
         }
     }
+
+    function drawParticles(rgb) {
+        for (const p of particles) {
+            ctx.fillStyle = `rgba(${rgb}, 0.52)`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
 }
 
 function initMobileMenu() {
