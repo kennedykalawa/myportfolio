@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     initMobileMenu();
     initLiveBackground();
+    initMotionToggle();
     initThemeSwitcher();
     initCommandPalette();
     initScrollProgress();
@@ -152,6 +153,46 @@ function initLiveBackground() {
     }
 
     requestAnimationFrame(renderFrame);
+}
+
+function initMotionToggle() {
+    const saved = localStorage.getItem("portfolio-motion") || "on";
+    if (saved === "off") {
+        document.body.classList.add("live-bg-paused");
+    }
+
+    const header = document.querySelector(".hero-section1");
+    if (!header) return;
+
+    let actions = header.querySelector(".nav-actions");
+    if (!actions) {
+        actions = document.createElement("div");
+        actions.className = "nav-actions";
+        const toggle = header.querySelector(".menu-toggle");
+        if (toggle) {
+            header.insertBefore(actions, toggle);
+        } else {
+            header.appendChild(actions);
+        }
+    }
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "icon-pill-btn";
+    btn.id = "motion-toggle-btn";
+    btn.title = "Toggle live background motion";
+    btn.innerHTML = `<i data-lucide="sparkles"></i><span>${saved === "off" ? "Static" : "Live"}</span>`;
+    actions.appendChild(btn);
+
+    if (window.lucide) window.lucide.createIcons();
+
+    btn.addEventListener("click", () => {
+        const paused = document.body.classList.toggle("live-bg-paused");
+        localStorage.setItem("portfolio-motion", paused ? "off" : "on");
+        const span = btn.querySelector("span");
+        if (span) span.textContent = paused ? "Static" : "Live";
+        showToast(paused ? "Live background paused" : "Live background active");
+    });
 }
 
 function initMobileMenu() {
