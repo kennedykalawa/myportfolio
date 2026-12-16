@@ -217,9 +217,9 @@ body {
 }
 
 .name-gradient {
-    background: linear-gradient(90deg, #00f2fe, #4facfe);
+    background: linear-gradient(90deg, var(--accent), var(--accent-alt));
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent; 
+    -webkit-text-fill-color: transparent;
 }
 
 h2 {
@@ -990,12 +990,12 @@ p {
     max-width: 640px;
     max-height: 90vh;
     overflow-y: auto;
-    background: #0f213d;
-    border: 1px solid rgba(0, 255, 255, 0.28);
+    background: var(--bg-elevated);
+    border: 1px solid var(--accent-border);
     border-radius: 18px;
     padding: 28px;
     position: relative;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     text-align: left;
 }
 
@@ -1374,44 +1374,29 @@ p {
     border-radius: 6px;
 }
 
-/* --- Light Theme Overrides --- */
+/* --- Light Theme Specific Adjustments --- */
 
-[data-theme="light"] body {
-    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-    color: #0f172a;
-}
-
-[data-theme="light"] .hero-section1 {
-    background: rgba(248, 250, 252, 0.88);
-    border-bottom-color: rgba(2, 132, 199, 0.2);
-}
-
+[data-theme="light"] .project-modal h3,
+[data-theme="light"] .project-modal p,
 [data-theme="light"] .nav-tags a,
 [data-theme="light"] .project-info h3,
 [data-theme="light"] .skill-card h3,
 [data-theme="light"] .service-card h3,
 [data-theme="light"] .timeline-item h3,
 [data-theme="light"] .profile-name,
-[data-theme="light"] .btn-link {
-    color: #0f172a;
+[data-theme="light"] .btn-link,
+[data-theme="light"] .subsection-title {
+    color: var(--text-main);
 }
 
-[data-theme="light"] p,
-[data-theme="light"] .info-card ul,
-[data-theme="light"] .project-info p {
-    color: #475569;
+[data-theme="light"] .btn-primary {
+    background-color: var(--accent);
+    color: #ffffff;
 }
 
-[data-theme="light"] .project-card,
-[data-theme="light"] .skill-card,
-[data-theme="light"] .service-card,
-[data-theme="light"] .info-card,
-[data-theme="light"] .timeline-item,
-[data-theme="light"] .social-profile-card,
-[data-theme="light"] .contact-form-card {
-    background: rgba(255, 255, 255, 0.9);
-    border-color: rgba(2, 132, 199, 0.2);
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+[data-theme="light"] .btn-secondary {
+    color: var(--accent);
+    border-color: var(--accent);
 }
 
 [data-theme="light"] .site-footer {
