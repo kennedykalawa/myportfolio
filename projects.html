@@ -54,8 +54,10 @@
         <p id="projects-count" class="projects-count"></p>
 
         <div class="projects-grid">
-            <div class="project-card" data-category="fullstack">
-                <div class="project-img-placeholder">
+            <div class="project-card" data-category="fullstack"
+                 data-summary="SokoHub is a modular PHP 8+ and MySQL/MariaDB local digital marketplace connecting sellers, buyers, and delivery personnel across Kirinyaga and beyond."
+                 data-features="Role-based storefront for buyers, sellers, and delivery riders|PDO MySQL backend with cart, checkout, and order tracking|2FA admin dashboard and scheduled cron tasks|Containerized with Dockerfile for Render deployment">
+                <div class="project-img-placeholder" data-preview="./sokohub.png">
                     <img src="./sokohub.png" alt="SokoHub digital marketplace preview">
                     <span class="project-category-badge">Full-Stack</span>
                 </div>
@@ -70,14 +72,20 @@
                             <i data-lucide="github"></i> GitHub
                         </a>
                         <a href="https://kennedykalawa.github.io/SKH-sample/" target="_blank" rel="noopener noreferrer" class="btn-link">
-                            <i data-lucide="external-link"></i> UI Preview
+                            <i data-lucide="external-link"></i> Live Preview
                         </a>
+                        <button type="button" class="details-btn">
+                            <i data-lucide="info"></i> Details
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <div class="project-card" data-category="mobile-java">
+            <div class="project-card" data-category="mobile-java"
+                 data-summary="MobiKazi is a cross-platform Flutter applicant portal backed by a modular Express.js REST API and MariaDB/MySQL database."
+                 data-features="Flutter client targeting Android, iOS, desktop, and web|Express.js JSON API for auth, applications, and questionnaires|MySQL/MariaDB schema with migrations and seed scripts|Docker Compose setup for one-command local database startup">
                 <div class="project-img-placeholder">
+                    <!-- IMAGE PREVIEW SLOT: <img src="./assets/projects/mobikazi.png" alt="MobiKazi preview"> -->
                     <div class="project-banner-icon"><i data-lucide="smartphone"></i></div>
                     <span class="project-banner-label">Flutter + Express</span>
                     <span class="project-category-badge">Mobile &amp; Java</span>
@@ -92,6 +100,13 @@
                         <a href="https://github.com/webers-grp/mobile" target="_blank" rel="noopener noreferrer" class="btn-link">
                             <i data-lucide="github"></i> GitHub
                         </a>
+                        <!-- ADD LIVE URL HERE -->
+                        <a href="#" class="btn-link muted" aria-disabled="true">
+                            <i data-lucide="globe"></i> Live (Soon)
+                        </a>
+                        <button type="button" class="details-btn">
+                            <i data-lucide="info"></i> Details
+                        </button>
                     </div>
                 </div>
             </div>
