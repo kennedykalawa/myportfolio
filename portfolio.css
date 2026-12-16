@@ -1152,6 +1152,15 @@ p {
     animation: auroraDriftOne 18s ease-in-out infinite alternate;
 }
 
+.aurora-orb-2 {
+    width: 520px;
+    height: 520px;
+    bottom: -140px;
+    right: -110px;
+    background: radial-gradient(circle, var(--bg-mesh-2), transparent 70%);
+    animation: auroraDriftTwo 22s ease-in-out infinite alternate;
+}
+
 /* --- Scroll Progress Bar --- */
 
 .scroll-progress {
