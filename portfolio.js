@@ -139,6 +139,19 @@ function initLiveBackground() {
             ctx.fill();
         }
     }
+
+    function renderFrame() {
+        if (!document.hidden && !document.body.classList.contains("live-bg-paused")) {
+            ctx.clearRect(0, 0, width, height);
+            const rgb = getAccentRgb();
+            updateParticles();
+            drawConnections(rgb);
+            drawParticles(rgb);
+        }
+        requestAnimationFrame(renderFrame);
+    }
+
+    requestAnimationFrame(renderFrame);
 }
 
 function initMobileMenu() {
