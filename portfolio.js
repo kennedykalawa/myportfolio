@@ -476,13 +476,33 @@ function initCommandPalette() {
         { label: "Open Theme Picker", icon: "palette", hint: "Theme", action: () => setTimeout(() => document.getElementById("theme-toggle-btn")?.click(), 30) }
     ];
 
+    let activeItems = [];
+    let selectedIdx = 0;
+
+    function updateSelection() {
+        const items = list.querySelectorAll(".cmd-item");
+        items.forEach((item, idx) => {
+            item.classList.toggle("selected", idx === selectedIdx);
+        });
+    }
+
     function render(query = "") {
         const q = query.trim().toLowerCase();
-        const filtered = commands.filter((c) => c.label.toLowerCase().includes(q));
+        activeItems = commands.filter((c) => c.label.toLowerCase().includes(q));
+        selectedIdx = 0;
         list.innerHTML = "";
-        filtered.forEach((cmd) => {
+
+        if (!activeItems.length) {
+            const empty = document.createElement("li");
+            empty.className = "cmd-empty";
+            empty.textContent = "No matching commands found.";
+            list.appendChild(empty);
+            return;
+        }
+
+        activeItems.forEach((cmd, idx) => {
             const li = document.createElement("li");
-            li.className = "cmd-item";
+            li.className = `cmd-item${idx === 0 ? " selected" : ""}`;
             li.innerHTML = `
                 <span class="cmd-item-left"><i data-lucide="${cmd.icon}"></i><span>${cmd.label}</span></span>
                 <span class="cmd-kbd">${cmd.hint}</span>
@@ -509,6 +529,25 @@ function initCommandPalette() {
 
     cmdBtn.addEventListener("click", open);
     input.addEventListener("input", () => render(input.value));
+    input.addEventListener("keydown", (e) => {
+        if (!activeItems.length) return;
+        if (e.key === "ArrowDown") {
+            e.preventDefault();
+            selectedIdx = (selectedIdx + 1) % activeItems.length;
+            updateSelection();
+        } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            selectedIdx = (selectedIdx - 1 + activeItems.length) % activeItems.length;
+            updateSelection();
+        } else if (e.key === "Enter") {
+            e.preventDefault();
+            const chosen = activeItems[selectedIdx];
+            if (chosen) {
+                close();
+                chosen.action();
+            }
+        }
+    });
     backdrop.addEventListener("click", (e) => {
         if (e.target === backdrop) close();
     });
