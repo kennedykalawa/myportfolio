@@ -40,6 +40,14 @@ function initLiveBackground() {
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+
+    function getAccentRgb() {
+        const theme = document.documentElement.getAttribute("data-theme") || "aqua";
+        if (theme === "terminal") return "52, 211, 153";
+        if (theme === "indigo") return "129, 140, 248";
+        if (theme === "light") return "2, 132, 199";
+        return "0, 255, 255";
+    }
 }
 
 function initMobileMenu() {
