@@ -17,14 +17,19 @@
 </head>
 <body>
     <header class="hero-section1">
-        <img src="./Logo(with scale slogan)edited.jpg" alt="mylogo" class="mylogo">
-        <p class="p1">Kennedy Mwiti Kalawa</p>
+        <a href="./index.html" class="brand-group">
+            <img src="./Logo(with scale slogan)edited.jpg" alt="KTEC logo" class="mylogo">
+            <p class="p1">Kennedy Mwiti Kalawa</p>
+        </a>
+        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <i data-lucide="menu"></i>
+        </button>
         <nav class="nav-tags">
             <a href="./index.html">Home</a>
             <a href="./about.html">About</a>
             <a href="./skills.html">Skills</a>
-            <a href="./projects.html">Project</a>
-            <a href="#" class="active">Contacts</a>
+            <a href="./projects.html">Projects</a>
+            <a href="./contacts.html" class="active">Contacts</a>
         </nav>
     </header>
 
@@ -37,38 +42,57 @@
                 <p class="profile-location">Nairobi, Kenya</p>
             </div>
 
-            <p class="profile-bio">"Software Developer | Full-Stack Engineer | AI Enthusiast"</p>
+            <p class="profile-bio">"Software Developer | Full-Stack &amp; Mobile Engineer"</p>
 
             <nav class="social-links-nav" aria-label="Social media links">
                 <ul role="list">
                     <li><a href="https://github.com/kennedykalawa" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-brands fa-github"></i> GitHub
+                        <i data-lucide="github"></i> GitHub
                     </a></li>
                     <li><a href="https://www.linkedin.com/in/kennedy-mwiti-44a34b340/" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-brands fa-linkedin"></i> LinkedIn
+                        <i data-lucide="linkedin"></i> LinkedIn
                     </a></li>
-                  <!--   <li><a href="https://twitter.com/kennedykalawa" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-brands fa-twitter"></i> Twitter
-                    </a></li> -->
                     <li><a href="mailto:kalawamkennedy@gmail.com">
-                        <i class="fa-solid fa-envelope"></i> Email
+                        <i data-lucide="mail"></i> Email
                     </a></li>
-                   <!--  <li><a href="https://www.frontendmentor.io/profile/kennedykalawa" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-solid fa-code"></i> Frontend Mentor
-                    </a></li> -->
                 </ul>
             </nav>
+
+            <button type="button" id="copy-email-btn" class="copy-btn" data-email="kalawamkennedy@gmail.com">
+                <i data-lucide="copy" class="icon-inline"></i> Copy Email Address
+            </button>
         </div>
 
-        <div class="collaboration-cta">
-            <h3>💡 Let's Collaborate</h3>
-            <p>Whether it's a hackathon, open-source project, or a tech discussion - I'm just a message away!</p>
-            <a href="./projects.html" class="btn btn-primary">View My Work</a>
+        <div class="contact-form-card">
+            <h3><i data-lucide="send"></i> Send a Message</h3>
+            <p>Whether it's a hackathon, full-stack project, or tech discussion — drop a message below.</p>
+            <form id="contact-form" novalidate>
+                <div class="form-group">
+                    <label for="sender-name">Your Name</label>
+                    <input type="text" id="sender-name" name="name" placeholder="Jane Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="sender-email">Your Email</label>
+                    <input type="email" id="sender-email" name="email" placeholder="jane@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="sender-message">Message</label>
+                    <textarea id="sender-message" name="message" rows="4" placeholder="Tell me about your project..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i data-lucide="mail" class="icon-inline"></i> Draft Email
+                </button>
+                <p id="form-status" class="form-status" aria-live="polite"></p>
+            </form>
         </div>
     </section>
 
-    <footer class="contact-footer">
-        <p>© 2024 Kennedy Mwiti Kalawa. Built with passion and code.</p>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <footer class="site-footer">
+        <p>© 2026 Kennedy Mwiti Kalawa. Built with passion and code.</p>
     </footer>
+
+    <script src="./portfolio.js"></script>
 </body>
 </html>
