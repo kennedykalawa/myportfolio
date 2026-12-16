@@ -386,47 +386,100 @@ p {
 }
 
 .project-img-placeholder {
-    height: 180px;
-    background: linear-gradient(45deg, #0a192f, #112240);
+    position: relative;
+    height: 190px;
+    background: linear-gradient(135deg, #0a192f 0%, #112240 55%, #0d2b45 100%);
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    font-size: 2rem;
-    font-weight: bold;
-    color: rgba(0, 255, 255, 0.2);
-    border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+    gap: 10px;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.14);
+    overflow: hidden;
 }
 
-.project-img-placeholder img{
-    width: 26vw;
-    height: 18vh;
+.project-img-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.project-card:hover .project-img-placeholder img {
+    transform: scale(1.04);
+}
+
+.project-banner-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(0, 255, 255, 0.1);
+    border: 1px solid rgba(0, 255, 255, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: aqua;
+}
+
+.project-banner-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.project-banner-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.project-category-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(10, 25, 47, 0.85);
+    color: aqua;
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    backdrop-filter: blur(6px);
 }
 
 .project-info {
     padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
 .project-info h3 {
     color: aqua;
     margin-bottom: 10px;
-    font-size: 1.5rem;
+    font-size: 1.35rem;
 }
 
 .project-info p {
     font-size: 0.95rem;
-    color: #8892b0;
-    margin-bottom: 20px;
+    color: #9aa7c7;
+    margin-bottom: 18px;
+    flex: 1;
 }
 
 .tech-stack {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 20px;
+    gap: 8px;
+    margin-bottom: 18px;
 }
 
 .tech-stack span {
-    font-size: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
     background: rgba(0, 255, 255, 0.1);
     color: aqua;
     padding: 4px 10px;
@@ -436,15 +489,25 @@ p {
 
 .project-links {
     display: flex;
-    gap: 15px;
+    gap: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .btn-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     text-decoration: none;
     color: white;
     font-size: 0.9rem;
     font-weight: 600;
-    transition: 0.3s;
+    transition: 0.25s;
+}
+
+.btn-link svg {
+    width: 15px;
+    height: 15px;
 }
 
 .btn-link:hover {
