@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     initMobileMenu();
+    initLiveBackground();
     initThemeSwitcher();
     initCommandPalette();
     initScrollProgress();
@@ -18,6 +19,17 @@ document.addEventListener("DOMContentLoaded", () => {
     initCopyPhone();
     initContactForm();
 });
+
+function initLiveBackground() {
+    const aurora = document.createElement("div");
+    aurora.className = "bg-aurora";
+    aurora.setAttribute("aria-hidden", "true");
+    aurora.innerHTML = `
+        <span class="aurora-orb aurora-orb-1"></span>
+        <span class="aurora-orb aurora-orb-2"></span>
+    `;
+    document.body.prepend(aurora);
+}
 
 function initMobileMenu() {
     const toggle = document.querySelector(".menu-toggle");
