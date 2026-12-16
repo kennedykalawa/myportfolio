@@ -870,9 +870,9 @@ p {
 }
 
 .filter-btn {
-    background: rgba(255, 255, 255, 0.05);
-    color: #cbd5e1;
-    border: 1px solid rgba(0, 255, 255, 0.18);
+    background: var(--surface);
+    color: var(--text-muted);
+    border: 1px solid var(--accent-border);
     padding: 8px 16px;
     border-radius: 999px;
     font-size: 0.85rem;
@@ -882,14 +882,14 @@ p {
 }
 
 .filter-btn:hover {
-    border-color: aqua;
-    color: aqua;
+    border-color: var(--accent);
+    color: var(--accent);
 }
 
 .filter-btn.active {
-    background: aqua;
-    color: #0a192f;
-    border-color: aqua;
+    background: var(--accent);
+    color: var(--bg-base);
+    border-color: var(--accent);
 }
 
 .project-search-wrap {
