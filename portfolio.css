@@ -827,22 +827,22 @@ p {
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    background: aqua;
-    border: 3px solid #0a192f;
-    box-shadow: 0 0 12px rgba(0, 255, 255, 0.6);
+    background: var(--accent);
+    border: 3px solid var(--bg-base);
+    box-shadow: 0 0 12px var(--accent-soft);
 }
 
 .timeline-meta {
     font-family: 'DM Mono', monospace;
     font-size: 0.78rem;
-    color: aqua;
+    color: var(--accent);
     margin-bottom: 6px;
     display: block;
 }
 
 .timeline-item h3 {
     font-size: 1.12rem;
-    color: white;
+    color: var(--text-main);
     margin-bottom: 6px;
 }
 
