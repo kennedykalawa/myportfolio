@@ -17,13 +17,18 @@
 </head>
 <body>
     <header class="hero-section1">
-        <img src="./Logo(with scale slogan)edited.jpg" alt="mylogo" class="mylogo">
-        <p class="p1">Kennedy Mwiti Kalawa</p>
+        <a href="./index.html" class="brand-group">
+            <img src="./Logo(with scale slogan)edited.jpg" alt="KTEC logo" class="mylogo">
+            <p class="p1">Kennedy Mwiti Kalawa</p>
+        </a>
+        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <i data-lucide="menu"></i>
+        </button>
         <nav class="nav-tags">
             <a href="./index.html">Home</a>
             <a href="./about.html">About</a>
             <a href="./skills.html">Skills</a>
-            <a href="#" class="active">Project</a>
+            <a href="./projects.html" class="active">Projects</a>
             <a href="./contacts.html">Contacts</a>
         </nav>
     </header>
@@ -31,71 +36,86 @@
     <main class="projects-container">
         <div class="hero">
             <h1 class="name-gradient section-title">My Projects</h1>
-            <p>A showcase of my work in full-stack development, AI, and scalable systems.</p>
+            <p>A curated showcase of 10 real-world builds across full-stack web, mobile, Java, C, and frontend tooling.</p>
         </div>
 
+        <div class="projects-controls">
+            <div class="filter-bar" role="group" aria-label="Filter projects by category">
+                <button class="filter-btn active" data-filter="all">All (10)</button>
+                <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
+                <button class="filter-btn" data-filter="mobile-java">Mobile &amp; Java</button>
+                <button class="filter-btn" data-filter="frontend">Frontend &amp; Tools</button>
+            </div>
+            <div class="project-search-wrap">
+                <i data-lucide="search"></i>
+                <input type="search" id="project-search" class="project-search" placeholder="Search stack or project..." aria-label="Search projects">
+            </div>
+        </div>
+        <p id="projects-count" class="projects-count"></p>
+
         <div class="projects-grid">
-            <div class="project-card">
+            <div class="project-card" data-category="fullstack">
                 <div class="project-img-placeholder">
-                    <img src="./survey.png" alt="">
-
-                </div> 
+                    <img src="./sokohub.png" alt="SokoHub digital marketplace preview">
+                    <span class="project-category-badge">Full-Stack</span>
+                </div>
                 <div class="project-info">
-                    <h3>Smart Productivity Hub</h3>
-                    <p>A sleek, interactive task manager that captures user insights to automatically prioritize your day, featuring a clean feedback-driven interface.</p>
+                    <h3>SokoHub Marketplace</h3>
+                    <p>Modular PHP 8+ and MySQL/MariaDB local e-commerce platform connecting sellers, buyers, and delivery personnel with cart, checkout, 2FA admin, and Docker deployment.</p>
                     <div class="tech-stack">
-                        <span>Emoji Feedback</span> <span>Real-time Insights</span> <span>Modern UI</span>
+                        <span>PHP 8+</span> <span>MySQL (PDO)</span> <span>2FA Admin</span> <span>Docker</span>
                     </div>
                     <div class="project-links">
-                        <a href="#" class="btn-link">GitHub ↗</a>
-                        <a href="#" class="btn-link">Live Demo ↗</a>
+                        <a href="https://github.com/webers-grp/Project-SokoHub" target="_blank" rel="noopener noreferrer" class="btn-link">
+                            <i data-lucide="github"></i> GitHub
+                        </a>
+                        <a href="https://kennedykalawa.github.io/SKH-sample/" target="_blank" rel="noopener noreferrer" class="btn-link">
+                            <i data-lucide="external-link"></i> UI Preview
+                        </a>
                     </div>
                 </div>
             </div>
 
-            <div class="project-card">
+            <div class="project-card" data-category="mobile-java">
                 <div class="project-img-placeholder">
-                    <img src="./sokohub.png" alt="">
+                    <div class="project-banner-icon"><i data-lucide="smartphone"></i></div>
+                    <span class="project-banner-label">Flutter + Express</span>
+                    <span class="project-category-badge">Mobile &amp; Java</span>
                 </div>
                 <div class="project-info">
-                    <h3>Smart Shopping Dashboard</h3>
-                    <p>A sleek, secure shopping platform featuring an interactive interface that allows users to track orders in real-time and manage secure payments with ease</p>
+                    <h3>MobiKazi Applicant Portal</h3>
+                    <p>Cross-platform Flutter client (Android, iOS, desktop, web) backed by an Express.js REST API and MariaDB/MySQL database for authentication, applications, and questionnaires.</p>
                     <div class="tech-stack">
-                        <span>Real-time Tracking</span> <span>Mobile-First Design</span> <span>Secure Data</span>
+                        <span>Flutter</span> <span>Dart</span> <span>Express.js</span> <span>Docker</span>
                     </div>
                     <div class="project-links">
-                        <a href="https://github.com/kennedykalawa/SKH-sample" class="btn-link">GitHub ↗</a>
-                        <a href="https://kennedykalawa.github.io/SKH-sample/" class="btn-link">Live Demo ↗</a>
+                        <a href="https://github.com/webers-grp/mobile" target="_blank" rel="noopener noreferrer" class="btn-link">
+                            <i data-lucide="github"></i> GitHub
+                        </a>
                     </div>
                 </div>
             </div>
+        </div>
 
-            <div class="project-card">
-                <div class="project-img-placeholder">
-                    <img src="./myportfolio.png" alt="">
-                </div>
-                <div class="project-info">
-                   <!--  <h3>Automated Deployment Script</h3>
-                    <p>A Linux-based automation tool for containerizing and deploying web services instantly using Docker and Git.</p>
-                    <div class="tech-stack">
-                        <span>Linux</span> <span>Docker</span> <span>Git</span> -->
-                        <h3>Modern Personal Portfolio</h3>
-                      <p>A high-performance, responsive portfolio website featuring glassmorphism UI, custom CSS animations, and a clean artisanal aesthetic.</p>
-    
-                      <div class="tech-stack">
-                      <span>HTML5</span> <span>CSS3</span> <span>UI/UX Design</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/kennedykalawa/portfolio-sample" class="btn-link">GitHub ↗</a>
-                        <a href="https://kennedykalawa.github.io/portfolio-sample/" class="btn-link">Live Demo ↗</a>
-                    </div>
-                </div>
-            </div>
+        <div id="projects-empty" class="empty-state">
+            No projects match that filter or search query. Try another keyword.
         </div>
 
         <div class="cta-box">
-            <a href="./contacts.html" class="btn btn-primary">Let's Collaborate</a>
+            <a href="./contacts.html" class="btn btn-primary">
+                <i data-lucide="send" class="icon-inline"></i> Let's Collaborate
+            </a>
         </div>
     </main>
+
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+        <i data-lucide="arrow-up"></i>
+    </button>
+
+    <footer class="site-footer">
+        <p>© 2026 Kennedy Mwiti Kalawa. Built with passion and code.</p>
+    </footer>
+
+    <script src="./portfolio.js"></script>
 </body>
 </html>
