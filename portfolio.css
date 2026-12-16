@@ -534,12 +534,12 @@ p {
     width: 52px;
     height: 52px;
     border-radius: 14px;
-    background: rgba(0, 255, 255, 0.1);
-    border: 1px solid rgba(0, 255, 255, 0.28);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: aqua;
+    color: var(--accent);
 }
 
 .project-banner-icon svg {
