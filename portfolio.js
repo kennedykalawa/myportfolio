@@ -181,6 +181,7 @@ function initMotionToggle() {
     btn.className = "icon-pill-btn";
     btn.id = "motion-toggle-btn";
     btn.title = "Toggle live background motion";
+    btn.setAttribute("aria-label", "Toggle live background motion");
     btn.setAttribute("aria-pressed", String(saved === "off"));
     btn.innerHTML = `<i data-lucide="sparkles"></i><span>${saved === "off" ? "Static" : "Live"}</span>`;
     actions.appendChild(btn);
