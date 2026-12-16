@@ -431,8 +431,8 @@ p {
 }
 
 .skill-card {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(0, 255, 255, 0.1);
+    background: var(--surface);
+    border: 1px solid var(--accent-border);
     padding: 30px;
     border-radius: 15px;
     transition: 0.4s ease;
@@ -441,19 +441,19 @@ p {
 
 .skill-card:hover {
     transform: translateY(-10px);
-    border-color: aqua;
-    background: rgba(0, 255, 255, 0.05);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-color: var(--accent);
+    background: var(--surface-hover);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
 .skill-card h3 {
-    color: aqua;
+    color: var(--accent);
     margin-bottom: 15px;
     font-size: 1.4rem;
 }
 
 .tech-tags {
-    color: white;
+    color: var(--text-main);
     font-weight: bold;
     font-size: 1.1rem;
     margin-bottom: 10px;
@@ -467,7 +467,7 @@ p {
 }
 
 .soft-skills-section h2 {
-    color: white;
+    color: var(--text-main);
     font-size: 1.8rem;
     margin-bottom: 20px;
     text-align: center;
