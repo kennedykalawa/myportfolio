@@ -1476,14 +1476,14 @@ p {
 
 .site-footer {
     margin-top: auto;
-    background: rgba(10, 25, 47, 0.92);
+    background: var(--nav-bg);
     padding: 24px 8%;
     text-align: center;
-    border-top: 1px solid rgba(0, 255, 255, 0.12);
+    border-top: 1px solid var(--accent-border);
 }
 
 .site-footer p {
-    color: #8892b0;
+    color: var(--text-muted);
     font-size: 0.88rem;
     margin: 0;
 }
@@ -1498,8 +1498,8 @@ p {
     justify-content: center;
     gap: 8px;
     background: transparent;
-    color: aqua;
-    border: 1px solid rgba(0, 255, 255, 0.35);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
     padding: 11px 16px;
     border-radius: 10px;
     font-weight: 600;
@@ -1509,7 +1509,7 @@ p {
 }
 
 .copy-btn:hover {
-    background: rgba(0, 255, 255, 0.1);
+    background: var(--accent-soft);
 }
 
 .toast {
@@ -1539,15 +1539,15 @@ p {
     flex: 1;
     min-width: 300px;
     max-width: 500px;
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--surface);
     padding: 36px;
     border-radius: 20px;
-    border: 1px solid rgba(0, 255, 255, 0.2);
+    border: 1px solid var(--accent-border);
     text-align: left;
 }
 
 .contact-form-card h3 {
-    color: aqua;
+    color: var(--accent);
     font-size: 1.5rem;
     margin-bottom: 8px;
     display: flex;
@@ -1568,7 +1568,7 @@ p {
     display: block;
     font-size: 0.84rem;
     font-weight: 600;
-    color: #cbd5e1;
+    color: var(--text-muted);
     margin-bottom: 6px;
 }
 
@@ -1577,9 +1577,9 @@ p {
     width: 100%;
     padding: 11px 14px;
     border-radius: 8px;
-    border: 1px solid rgba(0, 255, 255, 0.2);
-    background: rgba(10, 25, 47, 0.75);
-    color: white;
+    border: 1px solid var(--accent-border);
+    background: var(--bg-elevated);
+    color: var(--text-main);
     font-family: inherit;
     font-size: 0.92rem;
     outline: none;
@@ -1588,14 +1588,14 @@ p {
 
 .form-group input:focus,
 .form-group textarea:focus {
-    border-color: aqua;
+    border-color: var(--accent);
 }
 
 .form-status {
     margin-top: 12px;
     margin-bottom: 0;
     font-size: 0.88rem;
-    color: aqua;
+    color: var(--accent);
     min-height: 20px;
 }
 
