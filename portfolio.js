@@ -110,6 +110,26 @@ function initLiveBackground() {
             if (p.y > height + 10) p.y = -10;
         }
     }
+
+    function drawConnections(rgb) {
+        const maxDist = 135;
+        ctx.lineWidth = 0.8;
+        for (let i = 0; i < particles.length; i += 1) {
+            for (let j = i + 1; j < particles.length; j += 1) {
+                const dx = particles[i].x - particles[j].x;
+                const dy = particles[i].y - particles[j].y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < maxDist) {
+                    const alpha = (1 - dist / maxDist) * 0.24;
+                    ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+                    ctx.beginPath();
+                    ctx.moveTo(particles[i].x, particles[i].y);
+                    ctx.lineTo(particles[j].x, particles[j].y);
+                    ctx.stroke();
+                }
+            }
+        }
+    }
 }
 
 function initMobileMenu() {
