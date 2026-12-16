@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initScrollProgress();
     initCardSpotlight();
     initRoleRotator();
+    initStatCounters();
     initProjectFilters();
     initProjectModal();
     initScrollReveal();
@@ -97,10 +98,54 @@ function initProjectFilters() {
         if (initialQuery) {
             searchInput.value = initialQuery;
         }
-        searchInput.addEventListener("input", applyFilters);
+        searchInput.addEventListener("input", () => {
+            applyFilters();
+            const url = new URL(window.location.href);
+            if (searchInput.value.trim()) {
+                url.searchParams.set("q", searchInput.value.trim());
+            } else {
+                url.searchParams.delete("q");
+            }
+            window.history.replaceState({}, "", url);
+        });
+        searchInput.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && searchInput.value) {
+                searchInput.value = "";
+                applyFilters();
+                const url = new URL(window.location.href);
+                url.searchParams.delete("q");
+                window.history.replaceState({}, "", url);
+            }
+        });
+        document.addEventListener("keydown", (event) => {
+            const tag = document.activeElement?.tagName;
+            if (event.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA") {
+                event.preventDefault();
+                searchInput.focus();
+            }
+        });
     }
 
     applyFilters();
+}
+
+function initStatCounters() {
+    const counters = document.querySelectorAll("[data-count]");
+    if (!counters.length) return;
+
+    counters.forEach((el) => {
+        const target = Number(el.dataset.count);
+        if (!Number.isFinite(target) || target <= 0) return;
+        let current = 0;
+        const stepMs = 45;
+        const timer = setInterval(() => {
+            current += 1;
+            el.textContent = String(current);
+            if (current >= target) {
+                clearInterval(timer);
+            }
+        }, stepMs);
+    });
 }
 
 function initRoleRotator() {
