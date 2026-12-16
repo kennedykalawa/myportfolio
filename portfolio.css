@@ -165,19 +165,18 @@ body {
     border-radius: 50%;
     object-fit: cover;
     object-position: center;
-    border: 2px solid aqua;
-    box-shadow:
-        0 0 16px rgba(0, 255, 255, 0.45),
-        inset 0 0 8px rgba(0, 255, 255, 0.2);
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 16px var(--accent-soft);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .mylogo:hover {
     transform: scale(1.08);
-    box-shadow: 0 0 24px rgba(0, 255, 255, 0.75);
+    box-shadow: 0 0 24px var(--accent-border);
 }
+
 .p1 {
-    color: rgb(0, 166, 255);
+    color: var(--accent-alt);
     font-weight: 800;
     font-size: 20px;
     letter-spacing: 0.5px;
