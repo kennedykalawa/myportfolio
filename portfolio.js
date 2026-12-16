@@ -79,6 +79,16 @@ function initLiveBackground() {
 
     createParticles();
     window.addEventListener("resize", createParticles);
+
+    const mouse = { x: -9999, y: -9999 };
+    window.addEventListener("mousemove", (event) => {
+        mouse.x = event.clientX;
+        mouse.y = event.clientY;
+    }, { passive: true });
+    window.addEventListener("mouseleave", () => {
+        mouse.x = -9999;
+        mouse.y = -9999;
+    });
 }
 
 function initMobileMenu() {
