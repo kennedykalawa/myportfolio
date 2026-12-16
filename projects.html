@@ -17,6 +17,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <header class="hero-section1">
         <a href="./index.html" class="brand-group">
             <img src="./Logo(with scale slogan)edited.jpg" alt="KTEC logo" class="mylogo">
@@ -34,7 +35,7 @@
         </nav>
     </header>
 
-    <main class="projects-container">
+    <main id="main-content" class="projects-container">
         <div class="hero">
             <h1 class="name-gradient section-title">My Projects</h1>
             <p>A curated showcase of 10 builds across full-stack web, secure backends, frontend tools, and academic/team projects.</p>
@@ -52,14 +53,14 @@
                 <input type="search" id="project-search" class="project-search" placeholder="Search stack or project..." aria-label="Search projects">
             </div>
         </div>
-        <p id="projects-count" class="projects-count"></p>
+        <p id="projects-count" class="projects-count" aria-live="polite"></p>
 
         <div class="projects-grid">
             <div class="project-card" data-category="fullstack"
                  data-summary="SokoHub is a modular PHP 8+ and MySQL/MariaDB local digital marketplace connecting sellers, buyers, and delivery personnel across Kirinyaga and beyond."
                  data-features="Role-based storefront for buyers, sellers, and delivery riders|PDO MySQL backend with cart, checkout, and order tracking|2FA admin dashboard and scheduled cron tasks|Containerized with Dockerfile for Render deployment">
                 <div class="project-img-placeholder" data-preview="./sokohub.png">
-                    <img src="./sokohub.png" alt="SokoHub digital marketplace preview">
+                    <img src="./sokohub.png" alt="SokoHub digital marketplace preview" loading="lazy">
                     <span class="project-category-badge">Full-Stack</span>
                 </div>
                 <div class="project-info">
