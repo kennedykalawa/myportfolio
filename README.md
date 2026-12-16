@@ -1,13 +1,15 @@
 # 🌐 Portfolio Website – Kennedy Mwiti Kalawa (Ktec)
 
-A responsive personal portfolio website built with **HTML5, CSS3, Vanilla JavaScript, and Lucide Icons** to showcase my work across **full-stack web development**, **Flutter mobile apps**, **Java & C systems**, and **frontend tooling**.
+A responsive personal portfolio website built with **HTML5, CSS3, Vanilla JavaScript, and Lucide Icons** to showcase my work across **full-stack web development**, **Linux workflows**, **secure backend systems**, and **frontend tooling**.
 
 ---
 
 ## ✨ Features
 
-- **10-Project Showcase:** Highlights real-world builds including SokoHub, MobiKazi, UniSIMS, Fulfill, Invoice & Receipt Generator, LoanFlow, Flight-Ops, Art Gallery App, Meme Board, and Hackathon Notes App.
-- **Interactive Filtering & Search:** Filter projects by category (`All`, `Full-Stack`, `Mobile & Java`, `Frontend & Tools`) or search by keyword/tech stack.
+- **10-Project Showcase:** Highlights real-world builds including SokoHub, UniSIMS, Invoice & Receipt Generator, Flight-Ops, Art Gallery App, Meme Board, Hackathon Notes App, plus academic/team builds (MobiKazi, Fulfill, LoanFlow).
+- **Interactive Filtering & Deep Linking:** Filter projects by category (`All`, `Full-Stack & Backend`, `Frontend & Tools`, `Academic / Team`) or search by keyword/tech stack (`?q=...`).
+- **4-Theme Switcher & CSS Mesh Grid:** Switch between **Cyber Aqua**, **Terminal Ops**, **Midnight Indigo**, and **Clean Light** with a pure CSS theme-aware mesh and grid background.
+- **`Ctrl + K` Command Palette:** Quick-jump navigation, stack filtering, and one-click contact actions.
 - **Lucide Icons & Modern Typography:** Clean iconography via Lucide paired with `DM Sans` and `DM Mono`.
 - **Responsive Mobile Navigation:** Collapsible hamburger menu drawer on smaller screens.
 - **Contact Utilities:** One-click email copy with toast feedback and a client-side message form.
