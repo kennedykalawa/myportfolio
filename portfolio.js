@@ -181,6 +181,7 @@ function initMotionToggle() {
     btn.className = "icon-pill-btn";
     btn.id = "motion-toggle-btn";
     btn.title = "Toggle live background motion";
+    btn.setAttribute("aria-pressed", String(saved === "off"));
     btn.innerHTML = `<i data-lucide="sparkles"></i><span>${saved === "off" ? "Static" : "Live"}</span>`;
     actions.appendChild(btn);
 
@@ -189,6 +190,7 @@ function initMotionToggle() {
     btn.addEventListener("click", () => {
         const paused = document.body.classList.toggle("live-bg-paused");
         localStorage.setItem("portfolio-motion", paused ? "off" : "on");
+        btn.setAttribute("aria-pressed", String(paused));
         const span = btn.querySelector("span");
         if (span) span.textContent = paused ? "Static" : "Live";
         showToast(paused ? "Live background paused" : "Live background active");
