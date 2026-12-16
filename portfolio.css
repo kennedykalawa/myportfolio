@@ -1135,6 +1135,14 @@ p {
     z-index: -2;
 }
 
+.aurora-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.75;
+    will-change: transform;
+}
+
 /* --- Scroll Progress Bar --- */
 
 .scroll-progress {
