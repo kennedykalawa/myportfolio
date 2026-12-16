@@ -252,7 +252,7 @@ h2 {
 
 p {
     font-size: 18px;
-    color: #8892b0;
+    color: var(--text-muted);
     line-height: 1.6;
     margin-bottom: 30px;
 }
@@ -267,22 +267,22 @@ p {
 .img-frame {
     width: 300px;
     height: 300px;
-    border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%; 
+    border-radius: 50%;
     overflow: hidden;
-    border: 4px solid aqua;
-    box-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
+    border: 4px solid var(--accent);
+    box-shadow: 0 0 25px var(--accent-soft);
     transition: 0.5s;
 }
 
 .img-frame:hover {
-    border-radius: 50%; 
+    transform: scale(1.03);
 }
 
 .img-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-
+    object-position: center top;
 }
 
 /* Button Container & Styling */
