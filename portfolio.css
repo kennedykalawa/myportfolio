@@ -1161,6 +1161,16 @@ p {
     animation: auroraDriftTwo 22s ease-in-out infinite alternate;
 }
 
+@keyframes auroraDriftOne {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(120px, 80px) scale(1.16); }
+}
+
+@keyframes auroraDriftTwo {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-110px, -90px) scale(1.14); }
+}
+
 /* --- Scroll Progress Bar --- */
 
 .scroll-progress {
