@@ -4,6 +4,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     initMobileMenu();
+    initThemeSwitcher();
+    initCommandPalette();
     initScrollProgress();
     initCardSpotlight();
     initRoleRotator();
@@ -268,6 +270,153 @@ function initCardSpotlight() {
     });
 }
 
+function initThemeSwitcher() {
+    const themes = ["aqua", "emerald", "light"];
+    const labels = { aqua: "Aqua", emerald: "Emerald", light: "Light" };
+    const saved = localStorage.getItem("portfolio-theme") || "aqua";
+    applyTheme(saved);
+
+    const header = document.querySelector(".hero-section1");
+    if (!header) return;
+
+    let actions = header.querySelector(".nav-actions");
+    if (!actions) {
+        actions = document.createElement("div");
+        actions.className = "nav-actions";
+        const toggle = header.querySelector(".menu-toggle");
+        if (toggle) {
+            header.insertBefore(actions, toggle);
+        } else {
+            header.appendChild(actions);
+        }
+    }
+
+    const themeBtn = document.createElement("button");
+    themeBtn.type = "button";
+    themeBtn.className = "icon-pill-btn";
+    themeBtn.id = "theme-toggle-btn";
+    themeBtn.title = "Switch theme";
+    themeBtn.innerHTML = `<i data-lucide="palette"></i><span>${labels[saved] || "Aqua"}</span>`;
+    actions.appendChild(themeBtn);
+
+    if (window.lucide) window.lucide.createIcons();
+
+    themeBtn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") || "aqua";
+        const next = themes[(themes.indexOf(current) + 1) % themes.length];
+        applyTheme(next);
+        const span = themeBtn.querySelector("span");
+        if (span) span.textContent = labels[next];
+        showToast(`Theme: ${labels[next]}`);
+    });
+
+    function applyTheme(theme) {
+        if (theme === "aqua") {
+            document.documentElement.removeAttribute("data-theme");
+        } else {
+            document.documentElement.setAttribute("data-theme", theme);
+        }
+        localStorage.setItem("portfolio-theme", theme);
+    }
+}
+
+function initCommandPalette() {
+    const header = document.querySelector(".hero-section1");
+    if (!header) return;
+
+    let actions = header.querySelector(".nav-actions");
+    if (!actions) {
+        actions = document.createElement("div");
+        actions.className = "nav-actions";
+        header.appendChild(actions);
+    }
+
+    const cmdBtn = document.createElement("button");
+    cmdBtn.type = "button";
+    cmdBtn.className = "icon-pill-btn";
+    cmdBtn.title = "Open quick command palette (Ctrl+K)";
+    cmdBtn.innerHTML = `<i data-lucide="command"></i><span>Ctrl+K</span>`;
+    actions.prepend(cmdBtn);
+
+    const backdrop = document.createElement("div");
+    backdrop.className = "cmd-backdrop";
+    backdrop.id = "cmd-backdrop";
+    backdrop.innerHTML = `
+        <div class="cmd-palette" role="dialog" aria-modal="true" aria-label="Command palette">
+            <div class="cmd-input-wrap">
+                <i data-lucide="search"></i>
+                <input type="text" class="cmd-input" id="cmd-input" placeholder="Jump to page, filter stack, or run action...">
+            </div>
+            <ul class="cmd-list" id="cmd-list"></ul>
+        </div>
+    `;
+    document.body.appendChild(backdrop);
+
+    if (window.lucide) window.lucide.createIcons();
+
+    const input = document.getElementById("cmd-input");
+    const list = document.getElementById("cmd-list");
+
+    const commands = [
+        { label: "Go to Home", icon: "home", hint: "Page", action: () => (window.location.href = "./index.html") },
+        { label: "Go to About", icon: "user", hint: "Page", action: () => (window.location.href = "./about.html") },
+        { label: "Go to Skills", icon: "code-2", hint: "Page", action: () => (window.location.href = "./skills.html") },
+        { label: "Go to Projects (10)", icon: "folder-git-2", hint: "Page", action: () => (window.location.href = "./projects.html") },
+        { label: "Go to Contacts", icon: "mail", hint: "Page", action: () => (window.location.href = "./contacts.html") },
+        { label: "Filter Projects: Flutter / Mobile", icon: "smartphone", hint: "Filter", action: () => (window.location.href = "./projects.html?q=flutter") },
+        { label: "Filter Projects: PHP / MySQL", icon: "database", hint: "Filter", action: () => (window.location.href = "./projects.html?q=mysql") },
+        { label: "Filter Projects: Java", icon: "coffee", hint: "Filter", action: () => (window.location.href = "./projects.html?q=java") },
+        { label: "Copy Email (kalawamkennedy@gmail.com)", icon: "copy", hint: "Action", action: () => navigator.clipboard?.writeText("kalawamkennedy@gmail.com").then(() => showToast("Email copied!")) },
+        { label: "Copy Phone (0745724768)", icon: "phone", hint: "Action", action: () => navigator.clipboard?.writeText("0745724768").then(() => showToast("Phone copied!")) },
+        { label: "Switch Theme", icon: "palette", hint: "Theme", action: () => document.getElementById("theme-toggle-btn")?.click() }
+    ];
+
+    function render(query = "") {
+        const q = query.trim().toLowerCase();
+        const filtered = commands.filter((c) => c.label.toLowerCase().includes(q));
+        list.innerHTML = "";
+        filtered.forEach((cmd) => {
+            const li = document.createElement("li");
+            li.className = "cmd-item";
+            li.innerHTML = `
+                <span class="cmd-item-left"><i data-lucide="${cmd.icon}"></i><span>${cmd.label}</span></span>
+                <span class="cmd-kbd">${cmd.hint}</span>
+            `;
+            li.addEventListener("click", () => {
+                close();
+                cmd.action();
+            });
+            list.appendChild(li);
+        });
+        if (window.lucide) window.lucide.createIcons();
+    }
+
+    function open() {
+        render("");
+        backdrop.classList.add("open");
+        input.value = "";
+        setTimeout(() => input.focus(), 20);
+    }
+
+    function close() {
+        backdrop.classList.remove("open");
+    }
+
+    cmdBtn.addEventListener("click", open);
+    input.addEventListener("input", () => render(input.value));
+    backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) close();
+    });
+    document.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+            e.preventDefault();
+            backdrop.classList.contains("open") ? close() : open();
+        } else if (e.key === "Escape" && backdrop.classList.contains("open")) {
+            close();
+        }
+    });
+}
+
 function initScrollReveal() {
     const targets = document.querySelectorAll(".project-card, .skill-card, .info-card");
     if (!targets.length || !("IntersectionObserver" in window)) return;
@@ -304,8 +453,15 @@ function initBackToTop() {
 }
 
 function showToast(message) {
-    const toast = document.getElementById("toast");
-    if (!toast) return;
+    let toast = document.getElementById("toast");
+    if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "toast";
+        toast.className = "toast";
+        toast.setAttribute("role", "status");
+        toast.setAttribute("aria-live", "polite");
+        document.body.appendChild(toast);
+    }
     toast.textContent = message;
     toast.classList.add("show");
     clearTimeout(showToast._timer);
