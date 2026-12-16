@@ -109,9 +109,9 @@ function initRoleRotator() {
 
     const roles = [
         "Full-Stack Web Developer",
-        "Flutter Mobile Builder",
-        "Backend & Database Engineer",
-        "Java & C Systems Crafter"
+        "Linux & Systems Enthusiast",
+        "Secure Backend Engineer",
+        "Database & API Builder"
     ];
     let roleIdx = 0;
     let charIdx = 0;
@@ -271,9 +271,13 @@ function initCardSpotlight() {
 }
 
 function initThemeSwitcher() {
-    const themes = ["aqua", "emerald", "light"];
-    const labels = { aqua: "Aqua", emerald: "Emerald", light: "Light" };
-    const saved = localStorage.getItem("portfolio-theme") || "aqua";
+    const themeMap = {
+        aqua: { label: "Cyber Aqua", swatch: "#00ffff" },
+        terminal: { label: "Terminal Ops", swatch: "#34d399" },
+        indigo: { label: "Midnight Indigo", swatch: "#818cf8" },
+        light: { label: "Clean Light", swatch: "#0284c7" }
+    };
+    const saved = themeMap[localStorage.getItem("portfolio-theme")] ? localStorage.getItem("portfolio-theme") : "aqua";
     applyTheme(saved);
 
     const header = document.querySelector(".hero-section1");
@@ -291,23 +295,70 @@ function initThemeSwitcher() {
         }
     }
 
+    const wrap = document.createElement("div");
+    wrap.className = "theme-picker-wrap";
+
     const themeBtn = document.createElement("button");
     themeBtn.type = "button";
     themeBtn.className = "icon-pill-btn";
     themeBtn.id = "theme-toggle-btn";
-    themeBtn.title = "Switch theme";
-    themeBtn.innerHTML = `<i data-lucide="palette"></i><span>${labels[saved] || "Aqua"}</span>`;
-    actions.appendChild(themeBtn);
+    themeBtn.setAttribute("aria-haspopup", "true");
+    themeBtn.setAttribute("aria-expanded", "false");
+    themeBtn.innerHTML = `<i data-lucide="palette"></i><span>${themeMap[saved].label}</span>`;
+
+    const menu = document.createElement("div");
+    menu.className = "theme-menu";
+    menu.setAttribute("role", "menu");
+
+    Object.entries(themeMap).forEach(([key, info]) => {
+        const option = document.createElement("button");
+        option.type = "button";
+        option.className = `theme-option${key === saved ? " active" : ""}`;
+        option.dataset.themeChoice = key;
+        option.innerHTML = `
+            <span class="theme-option-left">
+                <span class="theme-swatch" style="background:${info.swatch}"></span>
+                <span>${info.label}</span>
+            </span>
+        `;
+        option.addEventListener("click", () => {
+            applyTheme(key);
+            menu.classList.remove("open");
+            themeBtn.setAttribute("aria-expanded", "false");
+            const span = themeBtn.querySelector("span");
+            if (span) span.textContent = info.label;
+            menu.querySelectorAll(".theme-option").forEach((el) => {
+                el.classList.toggle("active", el.dataset.themeChoice === key);
+            });
+            showToast(`Theme: ${info.label}`);
+        });
+        menu.appendChild(option);
+    });
+
+    wrap.appendChild(themeBtn);
+    wrap.appendChild(menu);
+    actions.appendChild(wrap);
 
     if (window.lucide) window.lucide.createIcons();
 
-    themeBtn.addEventListener("click", () => {
-        const current = document.documentElement.getAttribute("data-theme") || "aqua";
-        const next = themes[(themes.indexOf(current) + 1) % themes.length];
-        applyTheme(next);
-        const span = themeBtn.querySelector("span");
-        if (span) span.textContent = labels[next];
-        showToast(`Theme: ${labels[next]}`);
+    themeBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = menu.classList.toggle("open");
+        themeBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.addEventListener("click", (e) => {
+        if (menu.classList.contains("open") && !wrap.contains(e.target)) {
+            menu.classList.remove("open");
+            themeBtn.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && menu.classList.contains("open")) {
+            menu.classList.remove("open");
+            themeBtn.setAttribute("aria-expanded", "false");
+        }
     });
 
     function applyTheme(theme) {
@@ -363,12 +414,12 @@ function initCommandPalette() {
         { label: "Go to Skills", icon: "code-2", hint: "Page", action: () => (window.location.href = "./skills.html") },
         { label: "Go to Projects (10)", icon: "folder-git-2", hint: "Page", action: () => (window.location.href = "./projects.html") },
         { label: "Go to Contacts", icon: "mail", hint: "Page", action: () => (window.location.href = "./contacts.html") },
-        { label: "Filter Projects: Flutter / Mobile", icon: "smartphone", hint: "Filter", action: () => (window.location.href = "./projects.html?q=flutter") },
         { label: "Filter Projects: PHP / MySQL", icon: "database", hint: "Filter", action: () => (window.location.href = "./projects.html?q=mysql") },
-        { label: "Filter Projects: Java", icon: "coffee", hint: "Filter", action: () => (window.location.href = "./projects.html?q=java") },
+        { label: "Filter Projects: Python / Flask", icon: "terminal", hint: "Filter", action: () => (window.location.href = "./projects.html?q=python") },
+        { label: "Filter Projects: JavaScript", icon: "code-2", hint: "Filter", action: () => (window.location.href = "./projects.html?q=javascript") },
         { label: "Copy Email (kalawamkennedy@gmail.com)", icon: "copy", hint: "Action", action: () => navigator.clipboard?.writeText("kalawamkennedy@gmail.com").then(() => showToast("Email copied!")) },
         { label: "Copy Phone (0745724768)", icon: "phone", hint: "Action", action: () => navigator.clipboard?.writeText("0745724768").then(() => showToast("Phone copied!")) },
-        { label: "Switch Theme", icon: "palette", hint: "Theme", action: () => document.getElementById("theme-toggle-btn")?.click() }
+        { label: "Open Theme Picker", icon: "palette", hint: "Theme", action: () => setTimeout(() => document.getElementById("theme-toggle-btn")?.click(), 30) }
     ];
 
     function render(query = "") {
