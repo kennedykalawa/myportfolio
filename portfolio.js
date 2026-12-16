@@ -660,6 +660,11 @@ function initContactForm() {
             return;
         }
 
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            status.textContent = "Please enter a valid email address.";
+            return;
+        }
+
         const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
         const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
         status.textContent = "Opening your email client with the drafted message...";
