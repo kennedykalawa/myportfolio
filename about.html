@@ -35,6 +35,9 @@
 
     <main class="section2 about-layout">
         <div class="me">
+            <div class="availability-badge">
+                <span class="status-dot"></span> Open to internships, freelance &amp; collaborations
+            </div>
             <h2 class="name-gradient">About Me</h2>
             <p>I’m Kennedy Mwiti Kalawa, a software developer driven by curiosity and practical problem-solving — passionate about building real-world systems that make an impact.</p>
             <p>I work across full-stack web development (PHP, Node.js, MySQL), cross-platform mobile apps with Flutter, and backend services in Java, Python, and C. I enjoy turning complex requirements into clean, working products.</p>
@@ -63,10 +66,56 @@
             </ul>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" style="gap: 14px; flex-wrap: wrap;">
             <a href="./skills.html" class="btn btn-primary">
                 <i data-lucide="code-2" class="icon-inline"></i> Check Out My Skills
             </a>
+            <!-- Replace # with your CV PDF path (e.g. ./Kennedy_Kalawa_CV.pdf) -->
+            <a href="./contacts.html" class="btn btn-secondary">
+                <i data-lucide="message-square" class="icon-inline"></i> Request My CV
+            </a>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <h2 class="subsection-title"><i data-lucide="layers"></i> What I Build</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3><i data-lucide="globe"></i> Full-Stack Web Apps</h3>
+                <p>End-to-end marketplaces, management portals, and REST backends using PHP 8+, Express.js, MySQL/MariaDB, and Docker.</p>
+            </div>
+            <div class="service-card">
+                <h3><i data-lucide="smartphone"></i> Cross-Platform Mobile</h3>
+                <p>Responsive Flutter applications targeting Android, iOS, web, and desktop backed by authenticated JSON APIs.</p>
+            </div>
+            <div class="service-card">
+                <h3><i data-lucide="database"></i> Databases &amp; Core Systems</h3>
+                <p>Normalized 3NF schemas with triggers and stored procedures alongside fast CLI and binary-storage engines in Java and C.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="timeline-section">
+        <h2 class="subsection-title"><i data-lucide="milestone"></i> Engineering Journey</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="timeline-dot"></span>
+                <span class="timeline-meta">Foundations</span>
+                <h3>Frontend &amp; Core Programming</h3>
+                <p>Started with HTML5, CSS3, JavaScript, and C—building interactive UIs, calculators, galleries, and CLI utilities like LoanFlow.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-dot"></span>
+                <span class="timeline-meta">Backend &amp; Databases</span>
+                <h3>Relational Systems &amp; Group Engineering</h3>
+                <p>Designed 3NF university schemas (UniSIMS), Java order fulfillment engines (Fulfill), and Python/Flask hackathon backends.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-dot"></span>
+                <span class="timeline-meta">Full-Stack &amp; Mobile</span>
+                <h3>Production-Ready Platforms</h3>
+                <p>Shipped SokoHub (PHP/MySQL + 2FA + Docker) and MobiKazi (Flutter + Express + MariaDB) for real-world deployment.</p>
+            </div>
         </div>
     </section>
 
