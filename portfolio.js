@@ -5,9 +5,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     initMobileMenu();
     initProjectFilters();
+    initProjectModal();
     initScrollReveal();
     initBackToTop();
     initCopyEmail();
+    initCopyPhone();
     initContactForm();
 });
 
@@ -91,6 +93,93 @@ function initProjectFilters() {
     applyFilters();
 }
 
+function initProjectModal() {
+    const backdrop = document.getElementById("project-modal-backdrop");
+    const closeBtn = document.getElementById("modal-close");
+    if (!backdrop) return;
+
+    const previewWrap = document.getElementById("modal-preview-wrap");
+    const previewImg = document.getElementById("modal-preview-img");
+    const categoryEl = document.getElementById("modal-category");
+    const titleEl = document.getElementById("modal-title");
+    const summaryEl = document.getElementById("modal-summary");
+    const featuresEl = document.getElementById("modal-features");
+    const stackEl = document.getElementById("modal-stack");
+    const linksEl = document.getElementById("modal-links");
+
+    function openModal(card) {
+        const title = card.querySelector("h3")?.textContent || "";
+        const category = card.querySelector(".project-category-badge")?.textContent || "";
+        const summary = card.dataset.summary || card.querySelector(".project-info p")?.textContent || "";
+        const features = (card.dataset.features || "").split("|").filter(Boolean);
+        const previewSrc = card.querySelector(".project-img-placeholder img")?.getAttribute("src") || "";
+
+        if (previewSrc && previewWrap && previewImg) {
+            previewImg.src = previewSrc;
+            previewImg.alt = `${title} preview`;
+            previewWrap.classList.remove("hidden");
+        } else if (previewWrap) {
+            previewWrap.classList.add("hidden");
+        }
+
+        if (categoryEl) categoryEl.textContent = category;
+        if (titleEl) titleEl.textContent = title;
+        if (summaryEl) summaryEl.textContent = summary;
+
+        if (featuresEl) {
+            featuresEl.innerHTML = "";
+            features.forEach((feat) => {
+                const li = document.createElement("li");
+                li.textContent = feat.trim();
+                featuresEl.appendChild(li);
+            });
+        }
+
+        if (stackEl) {
+            stackEl.innerHTML = card.querySelector(".tech-stack")?.innerHTML || "";
+        }
+
+        if (linksEl) {
+            linksEl.innerHTML = "";
+            card.querySelectorAll(".project-links a").forEach((link) => {
+                linksEl.appendChild(link.cloneNode(true));
+            });
+        }
+
+        backdrop.classList.add("open");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+        backdrop.classList.remove("open");
+        document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll(".details-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const card = btn.closest(".project-card");
+            if (card) openModal(card);
+        });
+    });
+
+    document.querySelectorAll(".project-img-placeholder[data-preview]").forEach((preview) => {
+        preview.addEventListener("click", () => {
+            const card = preview.closest(".project-card");
+            if (card) openModal(card);
+        });
+    });
+
+    if (closeBtn) closeBtn.addEventListener("click", closeModal);
+    backdrop.addEventListener("click", (event) => {
+        if (event.target === backdrop) closeModal();
+    });
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && backdrop.classList.contains("open")) {
+            closeModal();
+        }
+    });
+}
+
 function initScrollReveal() {
     const targets = document.querySelectorAll(".project-card, .skill-card, .info-card");
     if (!targets.length || !("IntersectionObserver" in window)) return;
@@ -148,6 +237,21 @@ function initCopyEmail() {
             showToast("Email copied to clipboard");
         } catch {
             showToast(email);
+        }
+    });
+}
+
+function initCopyPhone() {
+    const copyBtn = document.getElementById("copy-phone-btn");
+    if (!copyBtn) return;
+
+    copyBtn.addEventListener("click", async () => {
+        const phone = copyBtn.dataset.phone || "0745724768";
+        try {
+            await navigator.clipboard.writeText(phone);
+            showToast("Phone number copied to clipboard");
+        } catch {
+            showToast(phone);
         }
     });
 }
