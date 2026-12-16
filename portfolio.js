@@ -5,6 +5,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     initMobileMenu();
     initProjectFilters();
+    initScrollReveal();
+    initBackToTop();
 });
 
 function initMobileMenu() {
@@ -73,4 +75,39 @@ function initProjectFilters() {
     }
 
     applyFilters();
+}
+
+function initScrollReveal() {
+    const targets = document.querySelectorAll(".project-card, .skill-card, .info-card");
+    if (!targets.length || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.1 }
+    );
+
+    targets.forEach((el) => {
+        el.classList.add("reveal");
+        observer.observe(el);
+    });
+}
+
+function initBackToTop() {
+    const btn = document.getElementById("back-to-top");
+    if (!btn) return;
+
+    window.addEventListener("scroll", () => {
+        btn.classList.toggle("visible", window.scrollY > 320);
+    });
+
+    btn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 }
