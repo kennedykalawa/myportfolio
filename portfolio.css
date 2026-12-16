@@ -1171,6 +1171,15 @@ p {
     100% { transform: translate(-110px, -90px) scale(1.14); }
 }
 
+.live-bg-paused .aurora-orb {
+    animation-play-state: paused;
+    opacity: 0.35;
+}
+
+.live-bg-paused .live-bg-canvas {
+    opacity: 0.25;
+}
+
 /* --- Scroll Progress Bar --- */
 
 .scroll-progress {
