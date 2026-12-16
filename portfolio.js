@@ -4,6 +4,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     initMobileMenu();
+    initScrollProgress();
+    initCardSpotlight();
     initProjectFilters();
     initProjectModal();
     initScrollReveal();
@@ -177,6 +179,45 @@ function initProjectModal() {
         if (event.key === "Escape" && backdrop.classList.contains("open")) {
             closeModal();
         }
+    });
+}
+
+function initScrollProgress() {
+    const bar = document.createElement("div");
+    bar.className = "scroll-progress";
+    document.body.prepend(bar);
+
+    const update = () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        bar.style.width = `${pct}%`;
+    };
+
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+}
+
+function initCardSpotlight() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const cards = document.querySelectorAll(".project-card, .skill-card, .service-card");
+    cards.forEach((card) => {
+        card.addEventListener("mousemove", (event) => {
+            const rect = card.getBoundingClientRect();
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+            card.style.setProperty("--mouse-x", `${x}px`);
+            card.style.setProperty("--mouse-y", `${y}px`);
+
+            const rotateX = ((y / rect.height) - 0.5) * -4;
+            const rotateY = ((x / rect.width) - 0.5) * 4;
+            card.style.transform = `perspective(700px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-6px)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+            card.style.transform = "";
+        });
     });
 }
 
