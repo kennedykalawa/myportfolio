@@ -9,7 +9,8 @@ A responsive personal portfolio website built with **HTML5, CSS3, Vanilla JavaSc
 - **10-Project Showcase:** Highlights real-world builds including SokoHub, UniSIMS, Invoice & Receipt Generator, Flight-Ops, Art Gallery App, Meme Board, Hackathon Notes App, plus academic/team builds (MobiKazi, Fulfill, LoanFlow).
 - **Interactive Filtering & Deep Linking:** Filter projects by category (`All`, `Full-Stack & Backend`, `Frontend & Tools`, `Academic / Team`) or search by keyword/tech stack (`?q=...`).
 - **4-Theme Switcher & CSS Mesh Grid:** Switch between **Cyber Aqua**, **Terminal Ops**, **Midnight Indigo**, and **Clean Light** with a pure CSS theme-aware mesh and grid background.
-- **`Ctrl + K` Command Palette:** Quick-jump navigation, stack filtering, and one-click contact actions.
+- **`Ctrl + K` Command Palette:** Quick-jump navigation with arrow-key support, stack filtering, and one-click contact actions.
+- **Keyboard & Print Ready:** Press `/` to focus project search, `Esc` to clear/close modals, skip-to-content links, and clean `@media print` styling.
 - **Lucide Icons & Modern Typography:** Clean iconography via Lucide paired with `DM Sans` and `DM Mono`.
 - **Responsive Mobile Navigation:** Collapsible hamburger menu drawer on smaller screens.
 - **Contact Utilities:** One-click email copy with toast feedback and a client-side message form.
