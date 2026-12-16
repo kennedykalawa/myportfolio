@@ -2158,6 +2158,21 @@ p {
         padding: 11px 16px;
         font-size: 0.85rem;
     }
+    .hero-stats {
+        justify-content: center;
+    }
+    .contact-actions-row {
+        flex-direction: column;
+    }
+    .project-modal {
+        padding: 20px;
+    }
+    .timeline {
+        padding-left: 20px;
+    }
+    .timeline-dot {
+        left: -29px;
+    }
 }
 
 /* Reduced motion for accessibility */
