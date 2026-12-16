@@ -48,6 +48,21 @@ function initLiveBackground() {
         if (theme === "light") return "2, 132, 199";
         return "0, 255, 255";
     }
+
+    let width = 0;
+    let height = 0;
+
+    function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
 }
 
 function initMobileMenu() {
