@@ -1,46 +1,46 @@
 # 🌐 Portfolio Website – Kennedy Mwiti Kalawa (Ktec)
 
-🚀 A **frontend-only personal portfolio website** built to showcase my projects, skills, and learning journey in **full-stack and backend development**, **secure systems**, **data-driven technologies**, **AI**, **Data Science**, and **Robotics**.
-
-This repository contains the frontend source code for my portfolio website.
+A responsive personal portfolio website built with **HTML5, CSS3, Vanilla JavaScript, and Lucide Icons** to showcase my work across **full-stack web development**, **Flutter mobile apps**, **Java & C systems**, and **frontend tooling**.
 
 ---
 
-## 🚧 Status: Under Active Development
+## ✨ Features
 
-This project is **actively being developed**.  
-New sections, UI improvements, and content updates are added regularly as I continue learning and refining my frontend skills.
-
-> Expect frequent changes, refactors, and design improvements.
-
----
-
-## 🧠 Purpose of This Project
-- Showcase my projects and skills
-- Practice frontend development fundamentals
-- Build a clean and responsive personal website
-- Serve as a central place to share my work
+- **10-Project Showcase:** Highlights real-world builds including SokoHub, MobiKazi, UniSIMS, Fulfill, Invoice & Receipt Generator, LoanFlow, Flight-Ops, Art Gallery App, Meme Board, and Hackathon Notes App.
+- **Interactive Filtering & Search:** Filter projects by category (`All`, `Full-Stack`, `Mobile & Java`, `Frontend & Tools`) or search by keyword/tech stack.
+- **Lucide Icons & Modern Typography:** Clean iconography via Lucide paired with `DM Sans` and `DM Mono`.
+- **Responsive Mobile Navigation:** Collapsible hamburger menu drawer on smaller screens.
+- **Contact Utilities:** One-click email copy with toast feedback and a client-side message form.
+- **Scroll Reveal & Back-to-Top:** Smooth `IntersectionObserver` card reveals and quick scroll-to-top button.
 
 ---
 
 ## 🛠️ Tech Stack
-- **Frontend:** HTML, CSS, JavaScript
-- **Tools:** Git, GitHub, VSCode
-- **System:** Linux
+
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript
+- **Icons & Fonts:** Lucide Icons, Google Fonts (`DM Sans`, `DM Mono`)
+- **Tools:** Git, GitHub, VS Code, Linux
 
 ---
 
-## 📌 Planned Improvements
-- Improve UI/UX and responsiveness
-- Add animations and interactivity
-- Feature highlighted projects
-- Deploy the portfolio online
+## 📁 Structure
+
+```text
+portfolio-sample/
+├── index.html       # Hero & landing page
+├── about.html       # Bio, philosophy & current focus
+├── skills.html      # Languages, frameworks, databases & tools
+├── projects.html    # 10-project showcase with filters & search
+├── contacts.html    # Social links, copy email & message form
+├── portfolio.css    # Responsive styles & animations
+├── portfolio.js     # Lucide init, filters, search, menu & form logic
+└── README.md
+```
 
 ---
 
 ## 📫 Contact
+
 - **GitHub:** https://github.com/kennedykalawa
-- **LinkedIn:** https://www.linkedin.com/in/kennedy-mwiti-44a34b340
+- **LinkedIn:** https://www.linkedin.com/in/kennedy-mwiti-44a34b340/
 - **Email:** kalawamkennedy@gmail.com
-
-
