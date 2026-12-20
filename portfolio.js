@@ -381,6 +381,7 @@ function initLiveBackground() {
         showToast(matrixMode ? "Matrix Rain mode active" : "Constellation mode active");
     });
 
+    /* Render vertical "ktec" in marked columns, otherwise binary 0/1 */
     function getMatrixGlyph(drop, tailIdx) {
         if (drop.isKtecCol && tailIdx < ktecWord.length) {
             return ktecWord[ktecWord.length - 1 - tailIdx];
