@@ -30,6 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initContactForm();
 });
 
+/* --- Magnetic Buttons, Ripples, Nav Indicator & Cursor Halo --- */
 function initMagneticButtons() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!window.matchMedia("(pointer: fine)").matches) return;
