@@ -797,6 +797,7 @@ function initCardSpotlight() {
     });
 }
 
+/* --- Theme Switcher & Ctrl+K Command Palette --- */
 function initThemeSwitcher() {
     const themeMap = {
         aqua: { label: "Cyber Aqua", swatch: "#00ffff" },
