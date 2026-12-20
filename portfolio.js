@@ -7,7 +7,6 @@ document.addEventListener("DOMContentLoaded", () => {
     initMobileMenu();
     initNavIndicator();
     initPageTransitions();
-    initCursorHalo();
     initLiveBackground();
     initMotionToggle();
     initThemeSwitcher();
