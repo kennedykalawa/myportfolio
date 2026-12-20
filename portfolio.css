@@ -1551,8 +1551,8 @@ body.page-exit {
 .cmd-palette {
     width: 100%;
     max-width: 540px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--accent-border);
+    background: #0f213d;
+    border: 1px solid rgba(0, 255, 255, 0.24);
     border-radius: 16px;
     overflow: hidden;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
@@ -1563,20 +1563,20 @@ body.page-exit {
     align-items: center;
     gap: 10px;
     padding: 14px 18px;
-    border-bottom: 1px solid var(--accent-border);
+    border-bottom: 1px solid rgba(0, 255, 255, 0.24);
 }
 
 .cmd-input-wrap svg {
     width: 18px;
     height: 18px;
-    color: var(--accent);
+    color: #00ffff;
 }
 
 .cmd-input {
     width: 100%;
     background: transparent;
     border: none;
-    color: var(--text-main);
+    color: #ffffff;
     font-size: 0.96rem;
     outline: none;
 }
@@ -1594,7 +1594,7 @@ body.page-exit {
     justify-content: space-between;
     padding: 10px 12px;
     border-radius: 10px;
-    color: var(--text-muted);
+    color: #9aa7c7;
     cursor: pointer;
     font-size: 0.9rem;
     transition: 0.15s ease;
@@ -1602,8 +1602,8 @@ body.page-exit {
 
 .cmd-item:hover,
 .cmd-item.selected {
-    background: var(--accent-soft);
-    color: var(--accent);
+    background: rgba(0, 255, 255, 0.1);
+    color: #00ffff;
 }
 
 .cmd-item-left {
