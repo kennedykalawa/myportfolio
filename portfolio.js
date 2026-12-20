@@ -158,6 +158,7 @@ function initCursorHalo() {
     requestAnimationFrame(animate);
 }
 
+/* --- Skill Meters, Timeline & Role Rotator --- */
 function initSkillMeters() {
     const fills = document.querySelectorAll(".skill-meter-fill[data-level]");
     if (!fills.length) return;
