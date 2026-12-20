@@ -116,6 +116,43 @@ function initPageTransitions() {
     });
 }
 
+function initCursorHalo() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+
+    const halo = document.createElement("div");
+    halo.className = "cursor-halo";
+    halo.setAttribute("aria-hidden", "true");
+    document.body.appendChild(halo);
+
+    let targetX = -100;
+    let targetY = -100;
+    let currentX = -100;
+    let currentY = -100;
+
+    window.addEventListener("mousemove", (event) => {
+        targetX = event.clientX;
+        targetY = event.clientY;
+        halo.classList.add("active");
+        const isInteractive = Boolean(event.target.closest("a, button, input, textarea, .project-card"));
+        halo.classList.toggle("hovering", isInteractive);
+    }, { passive: true });
+
+    window.addEventListener("mouseleave", () => {
+        halo.classList.remove("active");
+    });
+
+    function animate() {
+        currentX += (targetX - currentX) * 0.16;
+        currentY += (targetY - currentY) * 0.16;
+        halo.style.left = `${currentX.toFixed(1)}px`;
+        halo.style.top = `${currentY.toFixed(1)}px`;
+        requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
+}
+
 function initLiveBackground() {
     const aurora = document.createElement("div");
     aurora.className = "bg-aurora";
