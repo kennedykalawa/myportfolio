@@ -1295,7 +1295,7 @@ body.page-exit {
     transition: width 0.08s linear;
 }
 
-/* --- Theme & Command Palette Controls --- */
+/* --- Motion, Theme Picker & Palette Controls --- */
 
 .nav-actions {
     display: flex;
