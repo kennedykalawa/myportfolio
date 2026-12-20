@@ -362,11 +362,12 @@ function initLiveBackground() {
     function resetDrops() {
         const step = width < 768 ? 26 : 22;
         const cols = Math.max(10, Math.floor(width / step));
-        drops = Array.from({ length: cols }, () => ({
+        drops = Array.from({ length: cols }, (_, idx) => ({
             y: Math.random() * -30,
             speed: 0.25 + Math.random() * 0.35,
             len: 6 + Math.floor(Math.random() * 7),
-            step
+            step,
+            isKtecCol: idx % 5 === 0
         }));
     }
 
