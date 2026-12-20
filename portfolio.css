@@ -1701,6 +1701,21 @@ body.page-exit {
 
 /* --- Light Theme Specific Adjustments --- */
 
+[data-theme="light"] body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    background-image:
+        radial-gradient(circle at 15% 18%, rgba(2, 132, 199, 0.09), transparent 42%),
+        radial-gradient(circle at 85% 78%, rgba(37, 99, 235, 0.07), transparent 45%),
+        linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+}
+
+[data-theme="light"] .hero-section1 {
+    background: rgba(248, 250, 252, 0.9);
+    border-color: rgba(2, 132, 199, 0.22);
+}
+
 [data-theme="light"] .project-modal h3,
 [data-theme="light"] .project-modal p,
 [data-theme="light"] .nav-tags a,
@@ -1710,18 +1725,43 @@ body.page-exit {
 [data-theme="light"] .timeline-item h3,
 [data-theme="light"] .profile-name,
 [data-theme="light"] .btn-link,
-[data-theme="light"] .subsection-title {
-    color: var(--text-main);
+[data-theme="light"] .subsection-title,
+[data-theme="light"] .terminal-output,
+[data-theme="light"] .icon-pill-btn {
+    color: #0f172a;
+}
+
+[data-theme="light"] p,
+[data-theme="light"] .info-card ul,
+[data-theme="light"] .project-info p,
+[data-theme="light"] .terminal-title {
+    color: #475569;
+}
+
+[data-theme="light"] .project-card,
+[data-theme="light"] .skill-card,
+[data-theme="light"] .service-card,
+[data-theme="light"] .info-card,
+[data-theme="light"] .timeline-item,
+[data-theme="light"] .terminal-card,
+[data-theme="light"] .project-modal,
+[data-theme="light"] .cmd-palette,
+[data-theme="light"] .theme-menu,
+[data-theme="light"] .social-profile-card,
+[data-theme="light"] .contact-form-card {
+    background: #ffffff;
+    border-color: rgba(2, 132, 199, 0.22);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
 }
 
 [data-theme="light"] .btn-primary {
-    background-color: var(--accent);
+    background-color: #0284c7;
     color: #ffffff;
 }
 
 [data-theme="light"] .btn-secondary {
-    color: var(--accent);
-    border-color: var(--accent);
+    color: #0284c7;
+    border-color: #0284c7;
 }
 
 [data-theme="light"] .site-footer {
