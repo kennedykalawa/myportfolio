@@ -96,6 +96,26 @@ function initNavIndicator() {
     window.addEventListener("resize", () => moveTo(activeLink));
 }
 
+function initPageTransitions() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    document.addEventListener("click", (event) => {
+        const link = event.target.closest("a[href]");
+        if (!link) return;
+        const href = link.getAttribute("href");
+        if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("sms:") || link.target === "_blank") {
+            return;
+        }
+        if (link.origin !== window.location.origin) return;
+
+        event.preventDefault();
+        document.body.classList.add("page-exit");
+        setTimeout(() => {
+            window.location.href = link.href;
+        }, 170);
+    });
+}
+
 function initLiveBackground() {
     const aurora = document.createElement("div");
     aurora.className = "bg-aurora";
