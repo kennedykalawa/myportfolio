@@ -442,21 +442,21 @@ p {
 .info-card {
     flex: 1;
     min-width: 300px;
-    background: var(--surface);
+    background: rgba(255, 255, 255, 0.045);
     padding: 25px;
     border-radius: 15px;
-    border-left: 4px solid var(--accent);
+    border-left: 4px solid #00ffff;
 }
 
 .info-card h3 {
-    color: var(--accent);
+    color: #00ffff;
     margin-bottom: 15px;
     font-size: 22px;
 }
 
 .info-card ul {
     list-style: none;
-    color: var(--text-muted);
+    color: #9aa7c7;
 }
 
 .info-card ul li {
@@ -470,7 +470,7 @@ p {
     content: "▹";
     position: absolute;
     left: 0;
-    color: var(--accent);
+    color: #00ffff;
 }
 
 .cta-box {
@@ -510,8 +510,8 @@ p {
 }
 
 .skill-card {
-    background: var(--surface);
-    border: 1px solid var(--accent-border);
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(0, 255, 255, 0.24);
     padding: 30px;
     border-radius: 15px;
     transition: 0.4s ease;
@@ -520,19 +520,19 @@ p {
 
 .skill-card:hover {
     transform: translateY(-10px);
-    border-color: var(--accent);
-    background: var(--surface-hover);
+    border-color: #00ffff;
+    background: rgba(0, 255, 255, 0.06);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
 .skill-card h3 {
-    color: var(--accent);
+    color: #00ffff;
     margin-bottom: 15px;
     font-size: 1.4rem;
 }
 
 .tech-tags {
-    color: var(--text-main);
+    color: #ffffff;
     font-weight: bold;
     font-size: 1.1rem;
     margin-bottom: 10px;
@@ -546,7 +546,7 @@ p {
 }
 
 .soft-skills-section h2 {
-    color: var(--text-main);
+    color: #ffffff;
     font-size: 1.8rem;
     margin-bottom: 20px;
     text-align: center;
