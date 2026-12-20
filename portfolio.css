@@ -1900,6 +1900,12 @@ body.page-exit {
     background: var(--accent-soft);
 }
 
+.copy-btn.copied {
+    border-color: #22c55e;
+    color: #22c55e;
+    background: rgba(34, 197, 94, 0.12);
+}
+
 .toast {
     position: fixed;
     bottom: 24px;
