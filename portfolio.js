@@ -403,6 +403,7 @@ function initLiveBackground() {
                 if (rowY < -20 || rowY > height + 20) continue;
 
                 const ch = getMatrixGlyph(drop, t);
+                ctx.font = t === 0 ? "500 13px 'DM Mono', monospace" : "400 13px 'DM Mono', monospace";
                 const alpha = t === 0 ? headAlpha : Math.max(0.04, (1 - t / drop.len) * tailAlpha);
                 ctx.shadowBlur = t === 0 ? 6 : 0;
                 ctx.shadowColor = `rgba(${rgb}, 0.65)`;
