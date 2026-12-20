@@ -165,18 +165,18 @@ body {
     border-radius: 50%;
     object-fit: cover;
     object-position: center;
-    border: 2px solid var(--accent);
-    box-shadow: 0 0 16px var(--accent-soft);
+    border: 2px solid #00ffff;
+    box-shadow: 0 0 16px rgba(0, 255, 255, 0.1);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .mylogo:hover {
     transform: scale(1.08);
-    box-shadow: 0 0 24px var(--accent-border);
+    box-shadow: 0 0 24px rgba(0, 255, 255, 0.24);
 }
 
 .p1 {
-    color: var(--accent-alt);
+    color: #4facfe;
     font-weight: 800;
     font-size: 20px;
     letter-spacing: 0.5px;
@@ -185,9 +185,9 @@ body {
 
 .menu-toggle {
     display: none;
-    background: var(--accent-soft);
-    border: 1px solid var(--accent-border);
-    color: var(--accent);
+    background: rgba(0, 255, 255, 0.1);
+    border: 1px solid rgba(0, 255, 255, 0.24);
+    color: #00ffff;
     border-radius: 8px;
     padding: 8px 10px;
     cursor: pointer;
@@ -197,7 +197,7 @@ body {
 }
 
 .menu-toggle:hover {
-    background: var(--accent-border);
+    background: rgba(0, 255, 255, 0.24);
 }
 
 .nav-tags {
@@ -212,8 +212,8 @@ body {
     left: 0;
     height: 2px;
     width: 0;
-    background: var(--accent);
-    box-shadow: 0 0 10px var(--accent);
+    background: #00ffff;
+    box-shadow: 0 0 10px #00ffff;
     border-radius: 999px;
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     pointer-events: none;
@@ -223,22 +223,22 @@ body {
 .nav-tags a {
     text-decoration: none;
     text-transform: uppercase;
-    color: var(--text-main);
+    color: #ffffff;
     font-size: 14px;
     font-weight: 600;
     transition: 0.3s;
 }
 
 .nav-tags a.active {
-    color: var(--accent);
-    text-shadow: 0 0 10px var(--accent-soft);
-    border-bottom: 2px solid var(--accent);
+    color: #00ffff;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+    border-bottom: 2px solid #00ffff;
     padding-bottom: 2px;
 }
 
 .nav-tags a:hover {
-    color: var(--accent);
-    text-shadow: 0 0 10px var(--accent-soft);
+    color: #00ffff;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
 }
 
 /* Hero Content */
