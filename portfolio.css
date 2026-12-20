@@ -1299,6 +1299,17 @@ p {
     opacity: 0.25;
 }
 
+.live-bg-paused .img-frame,
+.live-bg-paused .name-gradient,
+.live-bg-paused .status-dot,
+.live-bg-paused .timeline-dot {
+    animation-play-state: paused;
+}
+
+.live-bg-paused .cursor-halo {
+    display: none;
+}
+
 .cursor-halo {
     position: fixed;
     top: 0;
