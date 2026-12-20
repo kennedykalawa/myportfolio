@@ -2142,8 +2142,7 @@ body.page-exit {
         display: flex;
     }
 
-    .nav-indicator,
-    .cursor-halo {
+    .nav-indicator {
         display: none;
     }
 
