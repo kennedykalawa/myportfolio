@@ -1565,6 +1565,73 @@ body.page-exit {
     font-size: 0.88rem;
 }
 
+/* --- Terminal Ops Theme --- */
+
+[data-theme="terminal"] body {
+    background-color: #07110d;
+    color: #ecfdf5;
+    background-image:
+        radial-gradient(circle at 15% 18%, rgba(52, 211, 153, 0.12), transparent 42%),
+        radial-gradient(circle at 85% 78%, rgba(16, 185, 129, 0.09), transparent 45%),
+        linear-gradient(to right, rgba(52, 211, 153, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(52, 211, 153, 0.05) 1px, transparent 1px);
+}
+
+[data-theme="terminal"] .hero-section1,
+[data-theme="terminal"] .site-footer {
+    background: rgba(7, 17, 13, 0.86);
+    border-color: rgba(52, 211, 153, 0.24);
+}
+
+[data-theme="terminal"] .name-gradient {
+    background: linear-gradient(90deg, #34d399, #10b981, #34d399);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+[data-theme="terminal"] .nav-tags a.active,
+[data-theme="terminal"] .nav-tags a:hover,
+[data-theme="terminal"] .role-rotator-wrap,
+[data-theme="terminal"] .terminal-prompt,
+[data-theme="terminal"] .skill-card h3,
+[data-theme="terminal"] .project-info h3,
+[data-theme="terminal"] .service-card h3,
+[data-theme="terminal"] .info-card h3,
+[data-theme="terminal"] .card-heading-icon svg,
+[data-theme="terminal"] .stat-pill svg,
+[data-theme="terminal"] .btn-secondary {
+    color: #34d399;
+}
+
+[data-theme="terminal"] .btn-primary,
+[data-theme="terminal"] .filter-btn.active,
+[data-theme="terminal"] .terminal-tab.active,
+[data-theme="terminal"] .nav-indicator,
+[data-theme="terminal"] .timeline-dot,
+[data-theme="terminal"] .toast {
+    background: #34d399;
+    color: #07110d;
+}
+
+[data-theme="terminal"] .scroll-progress,
+[data-theme="terminal"] .skill-meter-fill {
+    background: linear-gradient(90deg, #34d399, #10b981);
+}
+
+[data-theme="terminal"] .project-card,
+[data-theme="terminal"] .skill-card,
+[data-theme="terminal"] .service-card,
+[data-theme="terminal"] .info-card,
+[data-theme="terminal"] .timeline-item,
+[data-theme="terminal"] .terminal-card,
+[data-theme="terminal"] .project-modal,
+[data-theme="terminal"] .cmd-palette,
+[data-theme="terminal"] .theme-menu {
+    background-color: #0d1f18;
+    border-color: rgba(52, 211, 153, 0.24);
+}
+
 /* --- Light Theme Specific Adjustments --- */
 
 [data-theme="light"] .project-modal h3,
