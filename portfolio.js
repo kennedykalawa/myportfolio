@@ -417,6 +417,7 @@ function initLiveBackground() {
             if ((drop.y - drop.len) * 20 > height && Math.random() > 0.94) {
                 drop.y = Math.random() * -12;
                 drop.speed = 0.25 + Math.random() * 0.35;
+                drop.isKtecCol = Math.random() < 0.22;
             }
             drop.y += drop.speed;
         }
