@@ -404,7 +404,9 @@ function initLiveBackground() {
 
                 const ch = getMatrixGlyph(drop, t);
                 ctx.font = t === 0 ? "500 13px 'DM Mono', monospace" : "400 13px 'DM Mono', monospace";
-                const alpha = t === 0 ? headAlpha : Math.max(0.04, (1 - t / drop.len) * tailAlpha);
+                const isKtecGlyph = drop.isKtecCol && t < ktecWord.length;
+                const baseAlpha = t === 0 ? headAlpha : Math.max(0.04, (1 - t / drop.len) * tailAlpha);
+                const alpha = isKtecGlyph ? Math.min(0.85, baseAlpha + 0.18) : baseAlpha;
                 ctx.shadowBlur = t === 0 ? 6 : 0;
                 ctx.shadowColor = `rgba(${rgb}, 0.65)`;
                 ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
