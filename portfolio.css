@@ -2053,6 +2053,11 @@ body.page-exit {
         display: flex;
     }
 
+    .nav-indicator,
+    .cursor-halo {
+        display: none;
+    }
+
     .nav-tags a {
         font-size: 13px;
         padding: 6px 0;
@@ -2596,6 +2601,13 @@ body.page-exit {
     .live-bg-canvas {
         display: none;
     }
+    .cursor-halo {
+        display: none;
+    }
+    .hero-stagger > * {
+        opacity: 1;
+        animation: none;
+    }
 }
 
 /* Print Styles */
@@ -2607,6 +2619,8 @@ body.page-exit {
     .hero-section1,
     .bg-aurora,
     .live-bg-canvas,
+    .cursor-halo,
+    .nav-indicator,
     .menu-toggle,
     .nav-actions,
     .scroll-progress,
