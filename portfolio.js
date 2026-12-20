@@ -431,7 +431,13 @@ function initProjectFilters() {
             const show = matchesCategory && matchesQuery;
 
             card.classList.toggle("hidden", !show);
-            if (show) visibleCount += 1;
+            card.classList.remove("wave-in");
+            if (show) {
+                card.style.animationDelay = `${visibleCount * 40}ms`;
+                void card.offsetWidth;
+                card.classList.add("wave-in");
+                visibleCount += 1;
+            }
         });
 
         if (countLabel) {
