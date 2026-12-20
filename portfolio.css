@@ -2693,12 +2693,7 @@ body.page-exit {
     .live-bg-canvas {
         display: none;
     }
-    .cursor-halo {
-        display: none;
-    }
-    .hero-stagger > /* --- Base Reset, Scrollbar & Accessibility --- */
-
-* {
+    .hero-stagger > * {
         opacity: 1;
         animation: none;
     }
