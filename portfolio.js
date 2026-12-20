@@ -387,13 +387,51 @@ function initLiveBackground() {
         }
     }
 
+    let cyberRain = localStorage.getItem("portfolio-cyber-rain") === "on";
+    let drops = [];
+
+    function resetDrops() {
+        const cols = Math.max(10, Math.floor(width / 22));
+        drops = Array.from({ length: cols }, () => Math.floor(Math.random() * -25));
+    }
+
+    resetDrops();
+    window.addEventListener("resize", resetDrops);
+
+    document.addEventListener("portfolio:cyberrain", () => {
+        cyberRain = !cyberRain;
+        localStorage.setItem("portfolio-cyber-rain", cyberRain ? "on" : "off");
+        if (cyberRain) resetDrops();
+        showToast(cyberRain ? "Cyber Rain mode enabled" : "Constellation mode restored");
+    });
+
+    function drawCyberRain(rgb) {
+        const chars = "01{}[]<>/\\*#";
+        ctx.font = "13px 'DM Mono', monospace";
+        ctx.fillStyle = `rgba(${rgb}, 0.42)`;
+        for (let i = 0; i < drops.length; i += 1) {
+            const ch = chars[Math.floor(Math.random() * chars.length)];
+            const x = i * 22;
+            const y = drops[i] * 20;
+            ctx.fillText(ch, x, y);
+            if (y > height && Math.random() > 0.96) {
+                drops[i] = 0;
+            }
+            drops[i] += 0.45;
+        }
+    }
+
     function renderFrame() {
         if (!document.hidden && !document.body.classList.contains("live-bg-paused")) {
             ctx.clearRect(0, 0, width, height);
             const rgb = getAccentRgb();
-            updateParticles();
-            drawConnections(rgb);
-            drawParticles(rgb);
+            if (cyberRain) {
+                drawCyberRain(rgb);
+            } else {
+                updateParticles();
+                drawConnections(rgb);
+                drawParticles(rgb);
+            }
         }
         requestAnimationFrame(renderFrame);
     }
