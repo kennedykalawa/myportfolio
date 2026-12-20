@@ -512,6 +512,7 @@ function initMobileMenu() {
     });
 }
 
+/* --- Project Filters, Details Modal & Terminal Widget --- */
 function initProjectFilters() {
     const filterButtons = document.querySelectorAll(".filter-btn");
     const cards = document.querySelectorAll(".project-card");
