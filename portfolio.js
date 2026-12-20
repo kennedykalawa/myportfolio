@@ -379,6 +379,7 @@ function initLiveBackground() {
 
     function drawMatrixRain(rgb) {
         ctx.font = "13px 'DM Mono', monospace";
+        ctx.textBaseline = "top";
         for (let i = 0; i < drops.length; i += 1) {
             const drop = drops[i];
             const x = i * 22;
