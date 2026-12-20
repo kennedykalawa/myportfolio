@@ -380,6 +380,9 @@ function initLiveBackground() {
     });
 
     function drawMatrixRain(rgb) {
+        const isLight = document.documentElement.getAttribute("data-theme") === "light";
+        const headAlpha = isLight ? 0.48 : 0.72;
+        const tailAlpha = isLight ? 0.22 : 0.34;
         ctx.font = "13px 'DM Mono', monospace";
         ctx.textBaseline = "top";
         for (let i = 0; i < drops.length; i += 1) {
@@ -391,9 +394,6 @@ function initLiveBackground() {
                 if (rowY < -20 || rowY > height + 20) continue;
 
                 const ch = matrixChars[Math.floor(Math.random() * matrixChars.length)];
-                const isLight = document.documentElement.getAttribute("data-theme") === "light";
-                const headAlpha = isLight ? 0.48 : 0.72;
-                const tailAlpha = isLight ? 0.22 : 0.34;
                 const alpha = t === 0 ? headAlpha : Math.max(0.04, (1 - t / drop.len) * tailAlpha);
                 ctx.shadowBlur = t === 0 ? 6 : 0;
                 ctx.shadowColor = `rgba(${rgb}, 0.65)`;
