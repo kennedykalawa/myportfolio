@@ -70,6 +70,27 @@
         </div>
      </main>
 
+     <section class="terminal-section" aria-label="Interactive developer terminal">
+        <div class="terminal-card">
+            <div class="terminal-header">
+                <div class="terminal-dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </div>
+                <span class="terminal-title">ktec@linux: ~</span>
+            </div>
+            <div class="terminal-body">
+                <p class="terminal-prompt">$ <span id="terminal-cmd">whoami</span></p>
+                <pre id="terminal-output" class="terminal-output"></pre>
+            </div>
+            <div class="terminal-tabs" role="group" aria-label="Terminal preset commands">
+                <button type="button" class="terminal-tab active" data-cmd="whoami">whoami</button>
+                <button type="button" class="terminal-tab" data-cmd="stack">cat stack.txt</button>
+                <button type="button" class="terminal-tab" data-cmd="focus">cat focus.txt</button>
+                <button type="button" class="terminal-tab" data-cmd="status">uptime --status</button>
+            </div>
+        </div>
+     </section>
+
      <footer class="site-footer">
         <p>© 2026 Kennedy Mwiti Kalawa. Built with passion and code.</p>
      </footer>
