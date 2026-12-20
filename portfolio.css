@@ -2,6 +2,8 @@
     navigation: auto;
 }
 
+/* --- Base Reset, Scrollbar & Accessibility --- */
+
 * {
     margin: 0;
     padding: 0;
@@ -186,7 +188,9 @@ body {
     flex: 1;
 }
 
-.hero-stagger > * {
+.hero-stagger > /* --- Base Reset, Scrollbar & Accessibility --- */
+
+* {
     opacity: 0;
     animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
@@ -2710,7 +2714,9 @@ body.page-exit {
     .cursor-halo {
         display: none;
     }
-    .hero-stagger > * {
+    .hero-stagger > /* --- Base Reset, Scrollbar & Accessibility --- */
+
+* {
         opacity: 1;
         animation: none;
     }
