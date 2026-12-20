@@ -359,11 +359,13 @@ function initLiveBackground() {
     const matrixChars = "01アイウエオカキクケコサシスセソ{}[]<>/\\*#$";
 
     function resetDrops() {
-        const cols = Math.max(10, Math.floor(width / 22));
+        const step = width < 768 ? 26 : 22;
+        const cols = Math.max(10, Math.floor(width / step));
         drops = Array.from({ length: cols }, () => ({
             y: Math.random() * -30,
             speed: 0.25 + Math.random() * 0.35,
-            len: 6 + Math.floor(Math.random() * 7)
+            len: 6 + Math.floor(Math.random() * 7),
+            step
         }));
     }
 
@@ -382,7 +384,7 @@ function initLiveBackground() {
         ctx.textBaseline = "top";
         for (let i = 0; i < drops.length; i += 1) {
             const drop = drops[i];
-            const x = i * 22;
+            const x = i * (drop.step || 22);
 
             for (let t = 0; t < drop.len; t += 1) {
                 const rowY = (drop.y - t) * 20;
