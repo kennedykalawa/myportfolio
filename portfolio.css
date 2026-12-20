@@ -1246,36 +1246,6 @@ p {
     animation-play-state: paused;
 }
 
-.live-bg-paused .cursor-halo {
-    display: none;
-}
-
-.cursor-halo {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1.5px solid #00ffff;
-    background: rgba(0, 255, 255, 0.1);
-    pointer-events: none;
-    transform: translate(-50%, -50%);
-    opacity: 0;
-    transition: opacity 0.25s ease, width 0.2s ease, height 0.2s ease;
-    z-index: 1250;
-}
-
-.cursor-halo.active {
-    opacity: 0.7;
-}
-
-.cursor-halo.hovering {
-    width: 48px;
-    height: 48px;
-    opacity: 0.9;
-}
-
 body.page-exit {
     opacity: 0;
     transform: translateY(-6px);
