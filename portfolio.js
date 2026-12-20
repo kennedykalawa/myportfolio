@@ -4,6 +4,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     initMobileMenu();
+    initNavIndicator();
+    initPageTransitions();
+    initCursorHalo();
     initLiveBackground();
     initMotionToggle();
     initThemeSwitcher();
@@ -60,6 +63,37 @@ function initButtonRipples() {
         target.appendChild(ripple);
         setTimeout(() => ripple.remove(), 600);
     });
+}
+
+function initNavIndicator() {
+    const nav = document.querySelector(".nav-tags");
+    if (!nav) return;
+
+    const links = Array.from(nav.querySelectorAll("a"));
+    const activeLink = nav.querySelector("a.active") || links[0];
+    if (!activeLink) return;
+
+    const indicator = document.createElement("span");
+    indicator.className = "nav-indicator";
+    indicator.setAttribute("aria-hidden", "true");
+    nav.appendChild(indicator);
+
+    function moveTo(link) {
+        if (window.innerWidth <= 768) {
+            indicator.style.opacity = "0";
+            return;
+        }
+        indicator.style.width = `${link.offsetWidth}px`;
+        indicator.style.transform = `translateX(${link.offsetLeft}px)`;
+        indicator.style.opacity = "1";
+    }
+
+    moveTo(activeLink);
+    links.forEach((link) => {
+        link.addEventListener("mouseenter", () => moveTo(link));
+    });
+    nav.addEventListener("mouseleave", () => moveTo(activeLink));
+    window.addEventListener("resize", () => moveTo(activeLink));
 }
 
 function initLiveBackground() {
