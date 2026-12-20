@@ -276,6 +276,8 @@ p {
 }
 
 /* Button Container & Styling */
+/* --- Buttons & Click Ripple --- */
+
 .button-container {
     display: flex;
     gap: 15px;
@@ -2210,7 +2212,9 @@ body.page-exit {
     }
 
     /* 4. Center and expand buttons for better touch targets */
-    .button-container {
+    /* --- Buttons & Click Ripple --- */
+
+.button-container {
         justify-content: center;
         flex-direction: column;
         width: 100%;
