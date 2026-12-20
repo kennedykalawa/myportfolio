@@ -1749,7 +1749,7 @@ body.page-exit {
 }
 
 [data-theme="light"] .live-bg-canvas {
-    opacity: 0.65;
+    opacity: 0.55;
 }
 
 [data-theme="light"] .terminal-header,
