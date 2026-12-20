@@ -357,6 +357,7 @@ function initLiveBackground() {
     let drops = [];
 
     const matrixChars = "01";
+    const ktecWord = "ktec";
 
     function resetDrops() {
         const step = width < 768 ? 26 : 22;
