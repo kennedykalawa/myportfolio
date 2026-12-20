@@ -1267,7 +1267,7 @@ p {
     height: 460px;
     top: -120px;
     left: -100px;
-    background: radial-gradient(circle, var(--bg-mesh-1), transparent 70%);
+    background: radial-gradient(circle, rgba(0, 242, 254, 0.12), transparent 70%);
     animation: auroraDriftOne 18s ease-in-out infinite alternate;
 }
 
@@ -1276,7 +1276,7 @@ p {
     height: 520px;
     bottom: -140px;
     right: -110px;
-    background: radial-gradient(circle, var(--bg-mesh-2), transparent 70%);
+    background: radial-gradient(circle, rgba(79, 172, 254, 0.1), transparent 70%);
     animation: auroraDriftTwo 22s ease-in-out infinite alternate;
 }
 
@@ -1317,8 +1317,8 @@ p {
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    border: 1.5px solid var(--accent);
-    background: var(--accent-soft);
+    border: 1.5px solid #00ffff;
+    background: rgba(0, 255, 255, 0.1);
     pointer-events: none;
     transform: translate(-50%, -50%);
     opacity: 0;
@@ -1350,7 +1350,7 @@ body.page-exit {
     left: 0;
     height: 3px;
     width: 0%;
-    background: linear-gradient(90deg, var(--accent), var(--accent-alt));
+    background: linear-gradient(90deg, #00ffff, #4facfe);
     z-index: 1300;
     transition: width 0.08s linear;
 }
