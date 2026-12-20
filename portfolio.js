@@ -10,6 +10,8 @@ document.addEventListener("DOMContentLoaded", () => {
     initCommandPalette();
     initScrollProgress();
     initCardSpotlight();
+    initMagneticButtons();
+    initButtonRipples();
     initRoleRotator();
     initStatCounters();
     initProjectFilters();
@@ -20,6 +22,24 @@ document.addEventListener("DOMContentLoaded", () => {
     initCopyPhone();
     initContactForm();
 });
+
+function initMagneticButtons() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+
+    const buttons = document.querySelectorAll(".btn-primary, .btn-secondary");
+    buttons.forEach((btn) => {
+        btn.addEventListener("mousemove", (event) => {
+            const rect = btn.getBoundingClientRect();
+            const dx = (event.clientX - (rect.left + rect.width / 2)) * 0.18;
+            const dy = (event.clientY - (rect.top + rect.height / 2)) * 0.22;
+            btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+        });
+        btn.addEventListener("mouseleave", () => {
+            btn.style.transform = "";
+        });
+    });
+}
 
 function initLiveBackground() {
     const aurora = document.createElement("div");
