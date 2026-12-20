@@ -353,7 +353,7 @@ function initLiveBackground() {
         }
     }
 
-    let cyberRain = localStorage.getItem("portfolio-cyber-rain") === "on";
+    let matrixMode = localStorage.getItem("portfolio-matrix") !== "off";
     let drops = [];
 
     function resetDrops() {
@@ -364,14 +364,14 @@ function initLiveBackground() {
     resetDrops();
     window.addEventListener("resize", resetDrops);
 
-    document.addEventListener("portfolio:cyberrain", () => {
-        cyberRain = !cyberRain;
-        localStorage.setItem("portfolio-cyber-rain", cyberRain ? "on" : "off");
-        if (cyberRain) resetDrops();
-        showToast(cyberRain ? "Cyber Rain mode enabled" : "Constellation mode restored");
+    document.addEventListener("portfolio:matrix", () => {
+        matrixMode = !matrixMode;
+        localStorage.setItem("portfolio-matrix", matrixMode ? "on" : "off");
+        if (matrixMode) resetDrops();
+        showToast(matrixMode ? "Matrix Rain mode active" : "Constellation mode active");
     });
 
-    function drawCyberRain(rgb) {
+    function drawMatrixRain(rgb) {
         const chars = "01{}[]<>/\\*#";
         ctx.font = "13px 'DM Mono', monospace";
         ctx.fillStyle = `rgba(${rgb}, 0.42)`;
@@ -391,8 +391,8 @@ function initLiveBackground() {
         if (!document.hidden && !document.body.classList.contains("live-bg-paused")) {
             ctx.clearRect(0, 0, width, height);
             const rgb = getAccentRgb();
-            if (cyberRain) {
-                drawCyberRain(rgb);
+            if (matrixMode) {
+                drawMatrixRain(rgb);
             } else {
                 updateParticles();
                 drawConnections(rgb);
