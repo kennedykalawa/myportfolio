@@ -356,9 +356,15 @@ function initLiveBackground() {
     let matrixMode = localStorage.getItem("portfolio-matrix") !== "off";
     let drops = [];
 
+    const matrixChars = "01アイウエオカキクケコサシスセソ{}[]<>/\\*#$";
+
     function resetDrops() {
         const cols = Math.max(10, Math.floor(width / 22));
-        drops = Array.from({ length: cols }, () => Math.floor(Math.random() * -25));
+        drops = Array.from({ length: cols }, () => ({
+            y: Math.random() * -30,
+            speed: 0.25 + Math.random() * 0.35,
+            len: 6 + Math.floor(Math.random() * 7)
+        }));
     }
 
     resetDrops();
