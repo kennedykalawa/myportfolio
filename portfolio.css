@@ -378,6 +378,13 @@ p {
     height: 22px;
     color: var(--accent);
     flex-shrink: 0;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-card:hover h3 svg,
+.skill-card:hover .card-heading-icon svg,
+.info-card:hover .card-heading-icon svg {
+    transform: scale(1.18) rotate(-6deg);
 }
 
 .btn-primary {
