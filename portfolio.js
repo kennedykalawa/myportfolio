@@ -1038,6 +1038,7 @@ function initCommandPalette() {
     });
 }
 
+/* --- Scroll Reveal, Back to Top & Contact Utilities --- */
 function initScrollReveal() {
     const targets = document.querySelectorAll(".project-card, .skill-card, .info-card");
     if (!targets.length || !("IntersectionObserver" in window)) return;
