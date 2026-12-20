@@ -176,6 +176,8 @@ body {
 }
 
 /* Hero Content */
+/* --- Hero Section & Staggered Entrance --- */
+
 .section2 {
     display: flex;
     justify-content: space-around;
@@ -2123,7 +2125,9 @@ body.page-exit {
 
 /* For Tablets (Screens smaller than 992px) */
 @media (max-width: 992px) {
-    .section2 {
+    /* --- Hero Section & Staggered Entrance --- */
+
+.section2 {
         padding: 60px 5%;
         gap: 30px;
     }
@@ -2183,7 +2187,9 @@ body.page-exit {
     }
 
     /* 2. Content stacks: Image goes above the text */
-    .section2 {
+    /* --- Hero Section & Staggered Entrance --- */
+
+.section2 {
         flex-direction: column-reverse;
         text-align: center;
         padding: 40px 5%;
