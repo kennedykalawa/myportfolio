@@ -402,7 +402,7 @@ function initLiveBackground() {
                 const rowY = (drop.y - t) * 20;
                 if (rowY < -20 || rowY > height + 20) continue;
 
-                const ch = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+                const ch = getMatrixGlyph(drop, t);
                 const alpha = t === 0 ? headAlpha : Math.max(0.04, (1 - t / drop.len) * tailAlpha);
                 ctx.shadowBlur = t === 0 ? 6 : 0;
                 ctx.shadowColor = `rgba(${rgb}, 0.65)`;
