@@ -943,7 +943,8 @@ function initCommandPalette() {
         { label: "Copy Email (kalawamkennedy@gmail.com)", icon: "copy", hint: "Action", action: () => navigator.clipboard?.writeText("kalawamkennedy@gmail.com").then(() => showToast("Email copied!")) },
         { label: "Copy Phone (0745724768)", icon: "phone", hint: "Action", action: () => navigator.clipboard?.writeText("0745724768").then(() => showToast("Phone copied!")) },
         { label: "Open Theme Picker", icon: "palette", hint: "Theme", action: () => setTimeout(() => document.getElementById("theme-toggle-btn")?.click(), 30) },
-        { label: "Toggle Live Background", icon: "sparkles", hint: "Motion", action: () => document.getElementById("motion-toggle-btn")?.click() }
+        { label: "Toggle Live Background", icon: "sparkles", hint: "Motion", action: () => document.getElementById("motion-toggle-btn")?.click() },
+        { label: "Toggle Cyber Rain Mode", icon: "terminal", hint: "Easter Egg", action: () => document.dispatchEvent(new CustomEvent("portfolio:cyberrain")) }
     ];
 
     let activeItems = [];
