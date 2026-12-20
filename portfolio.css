@@ -917,10 +917,21 @@ p {
 
 .timeline-item {
     position: relative;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(0, 255, 255, 0.14);
+    background: var(--surface);
+    border: 1px solid var(--accent-border);
     border-radius: 14px;
     padding: 20px 24px;
+    transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timeline-item.reveal-left {
+    opacity: 0;
+    transform: translateX(-24px);
+}
+
+.timeline-item.reveal-left.visible {
+    opacity: 1;
+    transform: translateX(0);
 }
 
 .timeline-dot {
@@ -933,6 +944,12 @@ p {
     background: var(--accent);
     border: 3px solid var(--bg-base);
     box-shadow: 0 0 12px var(--accent-soft);
+    animation: dotPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+    0%, 100% { box-shadow: 0 0 0 0 var(--accent-soft); }
+    50% { box-shadow: 0 0 0 8px transparent; }
 }
 
 .timeline-meta {
