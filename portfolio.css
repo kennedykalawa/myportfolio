@@ -1632,6 +1632,73 @@ body.page-exit {
     border-color: rgba(52, 211, 153, 0.24);
 }
 
+/* --- Midnight Indigo Theme --- */
+
+[data-theme="indigo"] body {
+    background-color: #0c0b1d;
+    color: #f8fafc;
+    background-image:
+        radial-gradient(circle at 15% 18%, rgba(129, 140, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 78%, rgba(192, 132, 252, 0.1), transparent 45%),
+        linear-gradient(to right, rgba(129, 140, 248, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(129, 140, 248, 0.055) 1px, transparent 1px);
+}
+
+[data-theme="indigo"] .hero-section1,
+[data-theme="indigo"] .site-footer {
+    background: rgba(12, 11, 29, 0.86);
+    border-color: rgba(129, 140, 248, 0.26);
+}
+
+[data-theme="indigo"] .name-gradient {
+    background: linear-gradient(90deg, #818cf8, #c084fc, #818cf8);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+[data-theme="indigo"] .nav-tags a.active,
+[data-theme="indigo"] .nav-tags a:hover,
+[data-theme="indigo"] .role-rotator-wrap,
+[data-theme="indigo"] .terminal-prompt,
+[data-theme="indigo"] .skill-card h3,
+[data-theme="indigo"] .project-info h3,
+[data-theme="indigo"] .service-card h3,
+[data-theme="indigo"] .info-card h3,
+[data-theme="indigo"] .card-heading-icon svg,
+[data-theme="indigo"] .stat-pill svg,
+[data-theme="indigo"] .btn-secondary {
+    color: #818cf8;
+}
+
+[data-theme="indigo"] .btn-primary,
+[data-theme="indigo"] .filter-btn.active,
+[data-theme="indigo"] .terminal-tab.active,
+[data-theme="indigo"] .nav-indicator,
+[data-theme="indigo"] .timeline-dot,
+[data-theme="indigo"] .toast {
+    background: #818cf8;
+    color: #0c0b1d;
+}
+
+[data-theme="indigo"] .scroll-progress,
+[data-theme="indigo"] .skill-meter-fill {
+    background: linear-gradient(90deg, #818cf8, #c084fc);
+}
+
+[data-theme="indigo"] .project-card,
+[data-theme="indigo"] .skill-card,
+[data-theme="indigo"] .service-card,
+[data-theme="indigo"] .info-card,
+[data-theme="indigo"] .timeline-item,
+[data-theme="indigo"] .terminal-card,
+[data-theme="indigo"] .project-modal,
+[data-theme="indigo"] .cmd-palette,
+[data-theme="indigo"] .theme-menu {
+    background-color: #161432;
+    border-color: rgba(129, 140, 248, 0.26);
+}
+
 /* --- Light Theme Specific Adjustments --- */
 
 [data-theme="light"] .project-modal h3,
