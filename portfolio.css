@@ -911,7 +911,7 @@ p {
     margin-bottom: 0;
 }
 
-/* --- Project Filter & Search Controls --- */
+/* --- Modal, Filter & Search Controls --- */
 
 .projects-controls {
     display: flex;
@@ -1944,6 +1944,8 @@ body.page-exit {
     color: #0a192f;
     border-color: #00ffff;
 }
+
+/* --- Scroll Reveal & Back to Top --- */
 
 /* --- Scroll Reveal & Back to Top --- */
 
