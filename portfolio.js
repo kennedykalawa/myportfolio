@@ -1046,6 +1046,21 @@ function showToast(message) {
     }, 2400);
 }
 
+function markCopied(btn) {
+    if (!btn) return;
+    const originalHtml = btn.dataset.originalHtml || btn.innerHTML;
+    btn.dataset.originalHtml = originalHtml;
+    btn.classList.add("copied");
+    btn.innerHTML = `<i data-lucide="check" class="icon-inline"></i> Copied!`;
+    if (window.lucide) window.lucide.createIcons();
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(() => {
+        btn.classList.remove("copied");
+        btn.innerHTML = originalHtml;
+        if (window.lucide) window.lucide.createIcons();
+    }, 1500);
+}
+
 function initCopyEmail() {
     const copyBtn = document.getElementById("copy-email-btn");
     if (!copyBtn) return;
@@ -1054,6 +1069,7 @@ function initCopyEmail() {
         const email = copyBtn.dataset.email || "kalawamkennedy@gmail.com";
         try {
             await navigator.clipboard.writeText(email);
+            markCopied(copyBtn);
             showToast("Email copied to clipboard");
         } catch {
             showToast(email);
@@ -1069,6 +1085,7 @@ function initCopyPhone() {
         const phone = copyBtn.dataset.phone || "0745724768";
         try {
             await navigator.clipboard.writeText(phone);
+            markCopied(copyBtn);
             showToast("Phone number copied to clipboard");
         } catch {
             showToast(phone);
