@@ -8,7 +8,7 @@ A responsive personal portfolio website built with **HTML5, CSS3, Vanilla JavaSc
 
 - **10-Project Showcase:** Highlights real-world builds including SokoHub, UniSIMS, Invoice & Receipt Generator, Flight-Ops, Art Gallery App, Meme Board, Hackathon Notes App, plus academic/team builds (MobiKazi, Fulfill, LoanFlow).
 - **Interactive Filtering & Deep Linking:** Filter projects by category (`All`, `Full-Stack & Backend`, `Frontend & Tools`, `Academic / Team`) or search by keyword/tech stack (`?q=...`).
-- **4-Theme Switcher & Live Matrix Background:** Switch between **Cyber Aqua**, **Terminal Ops**, **Midnight Indigo**, and **Clean Light** with a theme-reactive `<canvas>` Matrix Rain animation (switchable to Constellation via `Ctrl+K`), drifting CSS aurora orbs, and a navbar **Live/Static** motion toggle.
+- **4-Theme Switcher & Live Matrix Background:** Switch between **Cyber Aqua**, **Terminal Ops**, **Midnight Indigo**, and **Clean Light** with a theme-reactive `<canvas>` binary (`0`/`1` & `ktec`) Matrix Rain animation (switchable to Constellation via `Ctrl+K`), drifting CSS aurora orbs, and a navbar **Live/Static** motion toggle.
 - **`Ctrl + K` Command Palette:** Quick-jump navigation with arrow-key support, stack filtering, Matrix/Constellation switcher, and one-click contact actions.
 - **Animations & Interactive Terminal:** Hero entrance choreography, floating portrait, interactive `ktec@linux` typing terminal, magnetic buttons with click ripples, sliding nav indicator, animated skill meters, and staggered project filter waves.
 - **Keyboard & Print Ready:** Press `/` to focus project search, `Esc` to clear/close modals, skip-to-content links, and clean `@media print` styling.
