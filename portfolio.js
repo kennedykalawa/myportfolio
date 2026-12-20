@@ -378,18 +378,26 @@ function initLiveBackground() {
     });
 
     function drawMatrixRain(rgb) {
-        const chars = "01{}[]<>/\\*#";
         ctx.font = "13px 'DM Mono', monospace";
-        ctx.fillStyle = `rgba(${rgb}, 0.42)`;
         for (let i = 0; i < drops.length; i += 1) {
-            const ch = chars[Math.floor(Math.random() * chars.length)];
+            const drop = drops[i];
             const x = i * 22;
-            const y = drops[i] * 20;
-            ctx.fillText(ch, x, y);
-            if (y > height && Math.random() > 0.96) {
-                drops[i] = 0;
+
+            for (let t = 0; t < drop.len; t += 1) {
+                const rowY = (drop.y - t) * 20;
+                if (rowY < -20 || rowY > height + 20) continue;
+
+                const ch = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+                const alpha = t === 0 ? 0.65 : Math.max(0.05, (1 - t / drop.len) * 0.34);
+                ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+                ctx.fillText(ch, x, rowY);
             }
-            drops[i] += 0.45;
+
+            if ((drop.y - drop.len) * 20 > height && Math.random() > 0.94) {
+                drop.y = Math.random() * -12;
+                drop.speed = 0.25 + Math.random() * 0.35;
+            }
+            drop.y += drop.speed;
         }
     }
 
