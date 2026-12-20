@@ -20,6 +20,8 @@ document.addEventListener("DOMContentLoaded", () => {
     initProjectFilters();
     initProjectModal();
     initScrollReveal();
+    initSkillMeters();
+    initTimelineReveal();
     initBackToTop();
     initCopyEmail();
     initCopyPhone();
@@ -151,6 +153,56 @@ function initCursorHalo() {
     }
 
     requestAnimationFrame(animate);
+}
+
+function initSkillMeters() {
+    const fills = document.querySelectorAll(".skill-meter-fill[data-level]");
+    if (!fills.length) return;
+
+    if (!("IntersectionObserver" in window)) {
+        fills.forEach((el) => {
+            el.style.width = `${el.dataset.level}%`;
+        });
+        return;
+    }
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    const target = entry.target;
+                    target.style.width = `${target.dataset.level}%`;
+                    observer.unobserve(target);
+                }
+            });
+        },
+        { threshold: 0.2 }
+    );
+
+    fills.forEach((el) => observer.observe(el));
+}
+
+function initTimelineReveal() {
+    const items = document.querySelectorAll(".timeline-item");
+    if (!items.length || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.15 }
+    );
+
+    items.forEach((item, idx) => {
+        item.classList.add("reveal-left");
+        item.style.transitionDelay = `${idx * 90}ms`;
+        observer.observe(item);
+    });
 }
 
 function initLiveBackground() {
