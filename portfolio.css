@@ -329,6 +329,8 @@ p {
 }
 
 .btn {
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -338,9 +340,25 @@ p {
     font-weight: 700;
     text-decoration: none;
     cursor: pointer;
-    transition: 0.3s ease;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease;
     border: none;
     font-size: 15px;
+}
+
+.btn-ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.38);
+    transform: scale(0);
+    pointer-events: none;
+    animation: rippleWave 0.55s ease-out forwards;
+}
+
+@keyframes rippleWave {
+    to {
+        transform: scale(3.5);
+        opacity: 0;
+    }
 }
 
 .icon-inline {
