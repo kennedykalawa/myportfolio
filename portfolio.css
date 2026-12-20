@@ -201,8 +201,23 @@ body {
 }
 
 .nav-tags {
+    position: relative;
     display: flex;
     gap: 30px;
+}
+
+.nav-indicator {
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    height: 2px;
+    width: 0;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+    border-radius: 999px;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    pointer-events: none;
+    opacity: 0;
 }
 
 .nav-tags a {
