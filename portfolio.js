@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initMagneticButtons();
     initButtonRipples();
     initRoleRotator();
+    initTerminalWidget();
     initStatCounters();
     initProjectFilters();
     initProjectModal();
@@ -203,6 +204,67 @@ function initTimelineReveal() {
         item.style.transitionDelay = `${idx * 90}ms`;
         observer.observe(item);
     });
+}
+
+function initTerminalWidget() {
+    const promptEl = document.getElementById("terminal-cmd");
+    const outputEl = document.getElementById("terminal-output");
+    const tabs = document.querySelectorAll(".terminal-tab[data-cmd]");
+    if (!promptEl || !outputEl || !tabs.length) return;
+
+    const commands = {
+        whoami: {
+            cmd: "whoami",
+            out: "Kennedy Mwiti Kalawa (ktec)\nRole: Full-Stack Web Developer & Linux Enthusiast\nLocation: Nairobi, Kenya"
+        },
+        stack: {
+            cmd: "cat stack.txt",
+            out: "Languages : PHP 8+, Python, JavaScript, SQL, Bash\nWeb/API   : Flask, Express.js, HTML5, CSS3\nSystems   : Linux CLI, Docker, MySQL/MariaDB (3NF)"
+        },
+        focus: {
+            cmd: "cat focus.txt",
+            out: "• 2FA & hardened authentication flows\n• PDO prepared statements & input validation\n• Normalized 3NF databases with triggers & procedures"
+        },
+        status: {
+            cmd: "uptime --status",
+            out: "Status    : Open to collaborations & internships\nProjects  : 10+ builds showcased in /projects.html\nContact   : 0745724768 | kalawamkennedy@gmail.com"
+        }
+    };
+
+    let typingTimer = null;
+
+    function runCommand(key) {
+        const entry = commands[key];
+        if (!entry) return;
+        clearInterval(typingTimer);
+
+        promptEl.textContent = entry.cmd;
+        outputEl.textContent = "";
+        let idx = 0;
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            outputEl.textContent = entry.out;
+            return;
+        }
+
+        typingTimer = setInterval(() => {
+            idx += 2;
+            outputEl.textContent = entry.out.slice(0, idx);
+            if (idx >= entry.out.length) {
+                clearInterval(typingTimer);
+            }
+        }, 16);
+    }
+
+    tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+            tabs.forEach((t) => t.classList.remove("active"));
+            tab.classList.add("active");
+            runCommand(tab.dataset.cmd);
+        });
+    });
+
+    runCommand("whoami");
 }
 
 function initLiveBackground() {
