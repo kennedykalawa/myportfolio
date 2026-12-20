@@ -21,7 +21,7 @@ A responsive personal portfolio website built with **HTML5, CSS3, Vanilla JavaSc
 
 ## 🛠️ Tech Stack
 
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript
+- **Frontend:** HTML5, CSS3 (normal CSS without `:root` variables), Vanilla JavaScript
 - **Icons & Fonts:** Lucide Icons, Google Fonts (`DM Sans`, `DM Mono`)
 - **Tools:** Git, GitHub, VS Code, Linux
 
