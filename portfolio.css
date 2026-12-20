@@ -279,7 +279,7 @@ body {
 }
 
 .name-gradient {
-    background: linear-gradient(90deg, var(--accent), var(--accent-alt), var(--accent));
+    background: linear-gradient(90deg, #00ffff, #4facfe, #00ffff);
     background-size: 200% auto;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -298,7 +298,7 @@ h2 {
 
 p {
     font-size: 18px;
-    color: var(--text-muted);
+    color: #9aa7c7;
     line-height: 1.6;
     margin-bottom: 30px;
 }
@@ -315,8 +315,8 @@ p {
     height: 300px;
     border-radius: 50%;
     overflow: hidden;
-    border: 4px solid var(--accent);
-    box-shadow: 0 0 25px var(--accent-soft);
+    border: 4px solid #00ffff;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.1);
     transition: 0.5s;
     animation: floatPortrait 5.5s ease-in-out infinite;
 }
@@ -391,7 +391,7 @@ p {
 .card-heading-icon svg {
     width: 22px;
     height: 22px;
-    color: var(--accent);
+    color: #00ffff;
     flex-shrink: 0;
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -403,24 +403,24 @@ p {
 }
 
 .btn-primary {
-    background-color: var(--accent);
-    color: var(--bg-base);
+    background-color: #00ffff;
+    color: #0a192f;
 }
 
 .btn-primary:hover {
-    background-color: var(--text-main);
-    color: var(--bg-base);
+    background-color: #ffffff;
+    color: #0a192f;
     transform: translateY(-4px);
 }
 
 .btn-secondary {
     background-color: transparent;
-    color: var(--accent);
-    border: 1px solid var(--accent);
+    color: #00ffff;
+    border: 1px solid #00ffff;
 }
 
 .btn-secondary:hover {
-    background-color: var(--accent-soft);
+    background-color: rgba(0, 255, 255, 0.1);
 }
 
 /* --- Additional styles for About Page --- */
