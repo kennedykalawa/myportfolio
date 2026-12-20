@@ -269,6 +269,7 @@ function initTerminalWidget() {
     runCommand("whoami");
 }
 
+/* --- Live Aurora & Canvas Particle / Cyber Rain Engine --- */
 function initLiveBackground() {
     const aurora = document.createElement("div");
     aurora.className = "bg-aurora";
