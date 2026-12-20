@@ -381,6 +381,13 @@ function initLiveBackground() {
         showToast(matrixMode ? "Matrix Rain mode active" : "Constellation mode active");
     });
 
+    function getMatrixGlyph(drop, tailIdx) {
+        if (drop.isKtecCol && tailIdx < ktecWord.length) {
+            return ktecWord[ktecWord.length - 1 - tailIdx];
+        }
+        return matrixChars[Math.floor(Math.random() * matrixChars.length)];
+    }
+
     function drawMatrixRain(rgb) {
         const isLight = document.documentElement.getAttribute("data-theme") === "light";
         const headAlpha = isLight ? 0.48 : 0.72;
