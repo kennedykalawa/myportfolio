@@ -157,7 +157,10 @@
 
             <div class="project-card" data-category="academic"
                  data-summary="Fulfill is a dual-mode Java e-commerce order fulfillment group project that runs as both a console application and a local web dashboard."
-                 data-features="Polymorphic domain model with iterator-based aggregation and sorting|Fixed-width binary record storage with indexed lookup and in-place updates|Text invoice export from console mode|Local web server exposing /api/health, /api/summary, and /api/orders endpoints">
+                 data-features="Polymorphic domain model with iterator-based aggregation and sorting|Fixed-width binary record storage with indexed lookup and in-place updates|Text invoice export from console mode|Local web server exposing /api/health, /api/summary, and /api/orders endpoints"
+                 data-metrics="36 Java & UI Tests|8-Thread HttpServer|100B Binary Store"
+                 data-challenge="Concurrent dashboard requests shared an unsynchronized order list and RandomAccessFile index."
+                 data-solution="Synchronized OrderFulfillmentEngine, added ioLock in OrderBinaryStore, and drained stdout async before timeouts.">
                 <div class="project-img-placeholder">
                     <!-- IMAGE PREVIEW SLOT: <img src="./assets/projects/fulfill.png" alt="Fulfill preview"> -->
                     <div class="project-banner-icon"><i data-lucide="package-check"></i></div>
