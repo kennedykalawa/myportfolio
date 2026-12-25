@@ -2781,3 +2781,23 @@ body.page-exit {
     gap: 0.75rem;
     content-visibility: auto;
 }
+
+.note-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.note-project-tag {
+    font-family: "DM Mono", monospace;
+    font-size: 0.78rem;
+    opacity: 0.8;
+}
+
+.note-takeaway {
+    margin-top: auto;
+    padding-top: 0.65rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+    font-size: 0.9rem;
+}
