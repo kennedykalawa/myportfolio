@@ -73,6 +73,16 @@
                 <p>Dev fallback secrets are convenient locally, but dangerous if they silently survive into production. Enforcing an explicit <code>JWT_SECRET</code> when <code>NODE_ENV=production</code> and moving Flutter JWT persistence from <code>SharedPreferences</code> to <code>FlutterSecureStorage</code> closes both ends of the auth boundary.</p>
                 <p class="note-takeaway"><strong>Takeaway:</strong> Test Express routes with real HTTP requests and keep test file paths independent of the caller's working directory.</p>
             </article>
+
+            <article class="note-card">
+                <div class="note-meta">
+                    <span class="project-category-badge">Database Design</span>
+                    <span class="note-project-tag">UniSIMS</span>
+                </div>
+                <h3>3NF Schema Integrity with Triggers &amp; Procedures</h3>
+                <p>Academic record systems break quickly when GPA, fee balances, and enrollment rules live only in UI code. Modeling UniSIMS in 3NF with foreign keys, database triggers, and stored procedures keeps business invariants enforced at the storage layer.</p>
+                <p class="note-takeaway"><strong>Takeaway:</strong> Put integrity constraints in SQL first, and never expose raw database credentials or shell scripts on unauthenticated web routes.</p>
+            </article>
         </section>
     </main>
 </body>
