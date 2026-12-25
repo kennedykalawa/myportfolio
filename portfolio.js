@@ -965,6 +965,7 @@ function initCommandPalette() {
         { label: "Go to About", icon: "user", hint: "Page", action: () => (window.location.href = "./about.html") },
         { label: "Go to Skills", icon: "code-2", hint: "Page", action: () => (window.location.href = "./skills.html") },
         { label: "Go to Projects (10)", icon: "folder-git-2", hint: "Page", action: () => (window.location.href = "./projects.html") },
+        { label: "Go to Engineering Notes", icon: "book-open", hint: "Page", action: () => (window.location.href = "./notes.html") },
         { label: "Go to Contacts", icon: "mail", hint: "Page", action: () => (window.location.href = "./contacts.html") },
         { label: "Filter Projects: PHP / MySQL", icon: "database", hint: "Filter", action: () => (window.location.href = "./projects.html?q=mysql") },
         { label: "Filter Projects: Python / Flask", icon: "terminal", hint: "Filter", action: () => (window.location.href = "./projects.html?q=python") },
