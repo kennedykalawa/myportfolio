@@ -700,6 +700,18 @@ function initProjectModal() {
 
         if (categoryEl) categoryEl.textContent = category;
         if (titleEl) titleEl.textContent = title;
+        if (metricsEl) {
+            metricsEl.innerHTML = "";
+            const metrics = (card.dataset.metrics || "").split("|").filter(Boolean);
+            metrics.forEach((metric) => {
+                const pill = document.createElement("span");
+                pill.className = "metric-pill";
+                pill.textContent = metric.trim();
+                metricsEl.appendChild(pill);
+            });
+            metricsEl.classList.toggle("hidden", metrics.length === 0);
+        }
+
         if (summaryEl) summaryEl.textContent = summary;
 
         if (featuresEl) {
