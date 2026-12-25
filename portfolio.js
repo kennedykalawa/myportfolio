@@ -714,6 +714,14 @@ function initProjectModal() {
 
         if (summaryEl) summaryEl.textContent = summary;
 
+        const challenge = card.dataset.challenge || "";
+        const solution = card.dataset.solution || "";
+        if (caseStudyEl) {
+            if (challengeEl) challengeEl.textContent = challenge ? `Challenge: ${challenge}` : "";
+            if (solutionEl) solutionEl.textContent = solution ? `Solution: ${solution}` : "";
+            caseStudyEl.classList.toggle("hidden", !challenge && !solution);
+        }
+
         if (featuresEl) {
             featuresEl.innerHTML = "";
             features.forEach((feat) => {
