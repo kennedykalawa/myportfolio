@@ -190,7 +190,10 @@
 
             <div class="project-card" data-category="frontend"
                  data-summary="Invoice & Receipt Generator is a vanilla JS, HTML, and CSS web tool for creating print-ready invoices and receipts with split local persistence."
-                 data-features="Dual mode switching between Invoices (Amount Due) and Receipts (PAID)|Dark/light UI theme with clean light-paper A4/Letter PDF print output|Split localStorage for business profile vs active document + JSON import/export|Optional Google Sheets Apps Script integration for session and document tracking">
+                 data-features="Dual mode switching between Invoices (Amount Due) and Receipts (PAID)|Dark/light UI theme with clean light-paper A4/Letter PDF print output|Split localStorage for business profile vs active document + JSON import/export|Optional Google Sheets Apps Script integration for session and document tracking"
+                 data-metrics="100% Client-Side|Live Print Layout|Apps Script Sync"
+                 data-challenge="Keeping auto-incremented document numbers, live previews, and JSON imports safe from stale state or XSS."
+                 data-solution="Synced doc-number increments before preview rendering, escaped imported fields, and added tax-rate sheet sync.">
                 <div class="project-img-placeholder">
                     <!-- IMAGE PREVIEW SLOT: <img src="./assets/projects/invoice-generator.png" alt="Invoice Generator preview"> -->
                     <div class="project-banner-icon"><i data-lucide="file-text"></i></div>
