@@ -2821,3 +2821,13 @@ body.page-exit {
         scroll-behavior: auto !important;
     }
 }
+
+@media print {
+    .note-card {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
+}
