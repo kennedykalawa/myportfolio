@@ -12,7 +12,7 @@ A responsive personal portfolio website built with **HTML5, CSS3, Vanilla JavaSc
 - **4-Theme Switcher & Live Matrix Background:** Switch between **Cyber Aqua**, **Terminal Ops**, **Midnight Indigo**, and **Clean Light** with a theme-reactive `<canvas>` binary (`0`/`1` & `ktec`) Matrix Rain animation (switchable to Constellation via `Ctrl+K`), drifting CSS aurora orbs, and a navbar **Live/Static** motion toggle.
 - **`Ctrl + K` Command Palette:** Quick-jump navigation with arrow-key support, stack filtering, Matrix/Constellation switcher, and one-click contact actions.
 - **Animations & Interactive Terminal:** Hero entrance choreography, floating portrait, interactive `ktec@linux` typing terminal, magnetic buttons with click ripples, sliding nav indicator, animated skill meters, and staggered project filter waves.
-- **Keyboard & Print Ready:** Press `/` to focus project search, `Esc` to clear/close modals, skip-to-content links, and clean `@media print` styling.
+- **Keyboard, Accessibility & Performance Ready:** Press `/` to focus project search, `Esc` to clear/close modals, explicit image dimensions (`width`/`height`), `content-visibility: auto`, `prefers-reduced-motion` support, and clean `@media print` styling.
 - **Lucide Icons & Modern Typography:** Clean iconography via Lucide paired with `DM Sans` and `DM Mono`.
 - **Responsive Mobile Navigation:** Collapsible hamburger menu drawer on smaller screens.
 - **Contact Utilities:** One-click email copy with toast feedback and a client-side message form.
