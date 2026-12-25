@@ -63,6 +63,16 @@
                 <p>When an 8-thread <code>HttpServer</code> shares a single <code>OrderFulfillmentEngine</code> and 100-byte fixed-width <code>RandomAccessFile</code> store, unsynchronized updates risk interleaved seeks and stale reads. Guarding engine methods and <code>OrderBinaryStore</code> I/O with a dedicated monitor lock keeps in-place status updates atomic.</p>
                 <p class="note-takeaway"><strong>Takeaway:</strong> Drain child-process stdout asynchronously before <code>waitFor()</code> timeouts, and back concurrency fixes with a multi-threaded test.</p>
             </article>
+
+            <article class="note-card">
+                <div class="note-meta">
+                    <span class="project-category-badge">Mobile &amp; API</span>
+                    <span class="note-project-tag">MobiKazi</span>
+                </div>
+                <h3>Fail-Fast Secrets &amp; Secure Mobile Token Storage</h3>
+                <p>Dev fallback secrets are convenient locally, but dangerous if they silently survive into production. Enforcing an explicit <code>JWT_SECRET</code> when <code>NODE_ENV=production</code> and moving Flutter JWT persistence from <code>SharedPreferences</code> to <code>FlutterSecureStorage</code> closes both ends of the auth boundary.</p>
+                <p class="note-takeaway"><strong>Takeaway:</strong> Test Express routes with real HTTP requests and keep test file paths independent of the caller's working directory.</p>
+            </article>
         </section>
     </main>
 </body>
