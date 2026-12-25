@@ -2730,3 +2730,20 @@ body.page-exit {
         break-inside: avoid;
     }
 }
+/* --- Modal Case Study & Engineering Notes --- */
+.modal-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0.65rem 0 0.85rem;
+}
+
+.metric-pill {
+    font-family: "DM Mono", monospace;
+    font-size: 0.76rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(56, 189, 248, 0.1);
+    color: inherit;
+}
