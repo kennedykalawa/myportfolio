@@ -44,6 +44,15 @@
         </div>
 
         <section class="notes-grid" aria-label="Engineering write-ups">
+            <article class="note-card">
+                <div class="note-meta">
+                    <span class="project-category-badge">PHP &amp; Payments</span>
+                    <span class="note-project-tag">SokoHub</span>
+                </div>
+                <h3>Hardening M-Pesa STK &amp; B2C Webhooks</h3>
+                <p>Payment callbacks are public endpoints, so idempotency and verification matter as much as the happy path. In SokoHub, payout callbacks hash the raw JSON body with SHA-256 and check <code>mpesa_callbacks</code> before updating payout rows.</p>
+                <p class="note-takeaway"><strong>Takeaway:</strong> Always gate sandbox simulation routes behind environment + role checks, and deduplicate webhook payloads before mutating order state.</p>
+            </article>
         </section>
     </main>
 </body>
