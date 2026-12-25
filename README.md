@@ -30,14 +30,15 @@ A responsive personal portfolio website built with **HTML5, CSS3, Vanilla JavaSc
 ## 📁 Structure
 
 ```text
-portfolio-sample/
+myportfolio/
 ├── index.html       # Hero & landing page
 ├── about.html       # Bio, philosophy & current focus
 ├── skills.html      # Languages, frameworks, databases & tools
-├── projects.html    # 10-project showcase with filters & search
+├── projects.html    # 10-project showcase with case-study modals
+├── notes.html       # Engineering write-ups & architecture notes
 ├── contacts.html    # Social links, copy email & message form
-├── portfolio.css    # Responsive styles & animations
-├── portfolio.js     # Lucide init, filters, search, menu & form logic
+├── portfolio.css    # Responsive styles, print & reduced-motion rules
+├── portfolio.js     # Lucide init, filters, modals, palette & animations
 └── README.md
 ```
 
