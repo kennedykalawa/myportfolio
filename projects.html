@@ -91,7 +91,10 @@
 
             <div class="project-card" data-category="academic"
                  data-summary="MobiKazi is a group/academic applicant portal pairing a Flutter client with an Express.js REST API and MariaDB/MySQL database."
-                 data-features="Flutter client targeting Android, iOS, desktop, and web|Express.js JSON API for auth, applications, and questionnaires|MySQL/MariaDB schema with migrations and seed scripts|Docker Compose setup for one-command local database startup">
+                 data-features="Flutter client targeting Android, iOS, desktop, and web|Express.js JSON API for auth, applications, and questionnaires|MySQL/MariaDB schema with migrations and seed scripts|Docker Compose setup for one-command local database startup"
+                 data-metrics="34 Node API tests|Flutter + Express 5|Production JWT Guard"
+                 data-challenge="Keeping mobile token storage secure while validating applicant and questionnaire payloads against MySQL."
+                 data-solution="Enforced fail-fast JWT_SECRET checks in production, Zod request validation, and FlutterSecureStorage.">
                 <div class="project-img-placeholder">
                     <!-- IMAGE PREVIEW SLOT: <img src="./assets/projects/mobikazi.png" alt="MobiKazi preview"> -->
                     <div class="project-banner-icon"><i data-lucide="smartphone"></i></div>
