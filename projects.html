@@ -61,7 +61,10 @@
         <div class="projects-grid">
             <div class="project-card" data-category="fullstack"
                  data-summary="SokoHub is a modular PHP 8+ and MySQL/MariaDB local digital marketplace connecting sellers, buyers, and delivery personnel across Kirinyaga and beyond."
-                 data-features="Role-based storefront for buyers, sellers, and delivery riders|PDO MySQL backend with cart, checkout, and order tracking|2FA admin dashboard and scheduled cron tasks|Containerized with Dockerfile for Render deployment">
+                 data-features="Role-based storefront for buyers, sellers, and delivery riders|PDO MySQL backend with cart, checkout, and order tracking|2FA admin dashboard and scheduled cron tasks|Containerized with Dockerfile for Render deployment"
+                 data-metrics="PHP 8+ & PDO|2FA Admin + OTP|Dockerized"
+                 data-challenge="Coordinating buyer checkout, M-Pesa STK/B2C callbacks, and seller payouts without duplicate webhook processing."
+                 data-solution="Added SHA-256 callback payload deduplication, role-gated admin views, and PDO prepared statements.">
                 <div class="project-img-placeholder" data-preview="./sokohub.png">
                     <img src="./sokohub.png" alt="SokoHub digital marketplace preview" loading="lazy">
                     <span class="project-category-badge">Full-Stack</span>
