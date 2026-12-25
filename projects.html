@@ -322,7 +322,10 @@
 
             <div class="project-card" data-category="frontend"
                  data-summary="Meme Board is an interactive browser meme generator where users paste an image link, add custom text overlays, and preview memes live."
-                 data-features="Instant image loading from any pasted image URL|Live top/bottom text overlay via DOM manipulation|Zero-dependency HTML5, CSS3, and vanilla JavaScript">
+                 data-features="Instant image loading from any pasted image URL|Live top/bottom text overlay via DOM manipulation|Zero-dependency HTML5, CSS3, and vanilla JavaScript"
+                 data-metrics="HTML5 Canvas|localStorage Sync|Word Wrapping"
+                 data-challenge="Preventing broken image URLs from persisting in storage and stopping long captions from clipping."
+                 data-solution="Deferred storage writes to img.onload, assigned unique meme IDs, and added multi-line canvas text wrapping.">
                 <div class="project-img-placeholder">
                     <!-- IMAGE PREVIEW SLOT: <img src="./assets/projects/meme-board.png" alt="Meme Board preview"> -->
                     <div class="project-banner-icon"><i data-lucide="sparkles"></i></div>
