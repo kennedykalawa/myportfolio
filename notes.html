@@ -53,6 +53,16 @@
                 <p>Payment callbacks are public endpoints, so idempotency and verification matter as much as the happy path. In SokoHub, payout callbacks hash the raw JSON body with SHA-256 and check <code>mpesa_callbacks</code> before updating payout rows.</p>
                 <p class="note-takeaway"><strong>Takeaway:</strong> Always gate sandbox simulation routes behind environment + role checks, and deduplicate webhook payloads before mutating order state.</p>
             </article>
+
+            <article class="note-card">
+                <div class="note-meta">
+                    <span class="project-category-badge">Java Concurrency</span>
+                    <span class="note-project-tag">Fulfill (java-E-commerce)</span>
+                </div>
+                <h3>Thread-Safe Random-Access Binary Storage</h3>
+                <p>When an 8-thread <code>HttpServer</code> shares a single <code>OrderFulfillmentEngine</code> and 100-byte fixed-width <code>RandomAccessFile</code> store, unsynchronized updates risk interleaved seeks and stale reads. Guarding engine methods and <code>OrderBinaryStore</code> I/O with a dedicated monitor lock keeps in-place status updates atomic.</p>
+                <p class="note-takeaway"><strong>Takeaway:</strong> Drain child-process stdout asynchronously before <code>waitFor()</code> timeouts, and back concurrency fixes with a multi-threaded test.</p>
+            </article>
         </section>
     </main>
 </body>
