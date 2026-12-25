@@ -671,7 +671,11 @@ function initProjectModal() {
     const previewImg = document.getElementById("modal-preview-img");
     const categoryEl = document.getElementById("modal-category");
     const titleEl = document.getElementById("modal-title");
+    const metricsEl = document.getElementById("modal-metrics");
     const summaryEl = document.getElementById("modal-summary");
+    const caseStudyEl = document.getElementById("modal-case-study");
+    const challengeEl = document.getElementById("modal-challenge");
+    const solutionEl = document.getElementById("modal-solution");
     const featuresEl = document.getElementById("modal-features");
     const stackEl = document.getElementById("modal-stack");
     const linksEl = document.getElementById("modal-links");
