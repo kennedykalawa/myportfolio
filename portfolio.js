@@ -1130,27 +1130,56 @@ function initContactForm() {
     const status = document.getElementById("form-status");
     if (!form || !status) return;
 
-    form.addEventListener("submit", (event) => {
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const endpoint = form.dataset.endpoint || form.getAttribute("action") || "";
+
+    form.addEventListener("submit", async (event) => {
         event.preventDefault();
+        status.classList.remove("is-success", "is-error");
+
+        const gotcha = form.querySelector('input[name="_gotcha"]')?.value.trim();
+        if (gotcha) return;
+
         const name = form.querySelector("#sender-name").value.trim();
         const email = form.querySelector("#sender-email").value.trim();
         const message = form.querySelector("#sender-message").value.trim();
 
         if (!name || !email || !message) {
             status.textContent = "Please fill in all fields before sending.";
+            status.classList.add("is-error");
             return;
         }
 
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        if (!isValidEmail(email)) {
             status.textContent = "Please enter a valid email address.";
+            status.classList.add("is-error");
             return;
         }
 
-        const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
-        const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
-        status.textContent = "Opening your email client with the drafted message...";
-        showToast("Draft ready in email client");
-        window.location.href = `mailto:kalawamkennedy@gmail.com?subject=${subject}&body=${body}`;
-        form.reset();
+        if (!endpoint || endpoint.includes("YOUR_FORMSPREE_ID")) {
+            const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+            const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
+            status.textContent = "Opening your email client with the drafted message...";
+            showToast("Draft ready in email client");
+            window.location.href = `mailto:kalawamkennedy@gmail.com?subject=${subject}&body=${body}`;
+            form.reset();
+            return;
+        }
+
+        setFormSubmitting(submitBtn, true);
+        status.textContent = "Sending message...";
+        try {
+            await submitContactEndpoint(endpoint, { name, email, message });
+            status.textContent = "Message sent! Thanks for reaching out.";
+            status.classList.add("is-success");
+            showToast("Message sent successfully");
+            form.reset();
+        } catch (err) {
+            status.textContent = err.message || "Unable to send message right now.";
+            status.classList.add("is-error");
+            showToast("Failed to send message");
+        } finally {
+            setFormSubmitting(submitBtn, false);
+        }
     });
 }
