@@ -1106,6 +1106,25 @@ function setFormSubmitting(button, isSubmitting) {
     button.textContent = isSubmitting ? "Sending..." : "Send Message";
 }
 
+async function submitContactEndpoint(endpoint, payload) {
+    const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+        const message = Array.isArray(data.errors) && data.errors.length
+            ? data.errors.map((err) => err.message).join(", ")
+            : "Could not send message right now.";
+        throw new Error(message);
+    }
+    return data;
+}
+
 function initContactForm() {
     const form = document.getElementById("contact-form");
     const status = document.getElementById("form-status");
