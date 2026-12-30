@@ -69,6 +69,8 @@
             <h3><i data-lucide="send"></i> Send a Message</h3>
             <p>Whether it's a hackathon, full-stack project, or tech discussion — drop a message below.</p>
             <form id="contact-form" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" data-endpoint="https://formspree.io/f/YOUR_FORMSPREE_ID" novalidate>
+                <input type="hidden" name="_subject" value="New Portfolio Inquiry">
+                <input type="text" name="_gotcha" class="form-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
                 <div class="form-group">
                     <label for="sender-name">Your Name</label>
                     <input type="text" id="sender-name" name="name" placeholder="Jane Doe" autocomplete="name" required>
