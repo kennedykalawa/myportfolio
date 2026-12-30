@@ -1096,6 +1096,10 @@ function showToast(message) {
     }, 2400);
 }
 
+function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
 function initContactForm() {
     const form = document.getElementById("contact-form");
     const status = document.getElementById("form-status");
