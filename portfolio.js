@@ -1100,6 +1100,12 @@ function isValidEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+function setFormSubmitting(button, isSubmitting) {
+    if (!button) return;
+    button.disabled = isSubmitting;
+    button.textContent = isSubmitting ? "Sending..." : "Send Message";
+}
+
 function initContactForm() {
     const form = document.getElementById("contact-form");
     const status = document.getElementById("form-status");
