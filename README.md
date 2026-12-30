@@ -15,7 +15,7 @@ A responsive personal portfolio website built with **HTML5, CSS3, Vanilla JavaSc
 - **Keyboard, Accessibility & Performance Ready:** Press `/` to focus project search, `Esc` to clear/close modals, explicit image dimensions (`width`/`height`), `content-visibility: auto`, `prefers-reduced-motion` support, and clean `@media print` styling.
 - **Lucide Icons & Modern Typography:** Clean iconography via Lucide paired with `DM Sans` and `DM Mono`.
 - **Responsive Mobile Navigation:** Collapsible hamburger menu drawer on smaller screens.
-- **Contact Utilities:** One-click email copy with toast feedback and a client-side message form.
+- **Contact Form (`contacts.html`):** Formspree-ready async JSON submission with honeypot spam protection (replace `YOUR_FORMSPREE_ID` in `contacts.html`, or falls back to `mailto:` if left unconfigured).
 - **Scroll Reveal & Back-to-Top:** Smooth `IntersectionObserver` card reveals and quick scroll-to-top button.
 
 ---
