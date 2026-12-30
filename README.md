@@ -48,6 +48,5 @@ myportfolio/
 ## 📫 Contact
 
 - **GitHub:** https://github.com/kennedykalawa
-- **Phone / Text:** 0745724768
 - **Email:** kalawamkennedy@gmail.com
 <!-- - **LinkedIn:** https://www.linkedin.com/in/kennedy-mwiti-44a34b340/ -->

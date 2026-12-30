@@ -24,8 +24,6 @@ document.addEventListener("DOMContentLoaded", () => {
     initSkillMeters();
     initTimelineReveal();
     initBackToTop();
-    initCopyEmail();
-    initCopyPhone();
     initContactForm();
 });
 
@@ -176,7 +174,7 @@ function initTerminalWidget() {
         },
         status: {
             cmd: "uptime --status",
-            out: "Status    : Open to collaborations & internships\nProjects  : 10+ builds showcased in /projects.html\nContact   : 0745724768 | kalawamkennedy@gmail.com"
+            out: "Status    : Open to collaborations & internships\nProjects  : 10+ builds showcased in /projects.html\nContact   : kalawamkennedy@gmail.com"
         }
     };
 
@@ -954,8 +952,6 @@ function initCommandPalette() {
         { label: "Filter Projects: PHP / MySQL", icon: "database", hint: "Filter", action: () => (window.location.href = "./projects.html?q=mysql") },
         { label: "Filter Projects: Python / Flask", icon: "terminal", hint: "Filter", action: () => (window.location.href = "./projects.html?q=python") },
         { label: "Filter Projects: JavaScript", icon: "code-2", hint: "Filter", action: () => (window.location.href = "./projects.html?q=javascript") },
-        { label: "Copy Email (kalawamkennedy@gmail.com)", icon: "copy", hint: "Action", action: () => navigator.clipboard?.writeText("kalawamkennedy@gmail.com").then(() => showToast("Email copied!")) },
-        { label: "Copy Phone (0745724768)", icon: "phone", hint: "Action", action: () => navigator.clipboard?.writeText("0745724768").then(() => showToast("Phone copied!")) },
         { label: "Open Theme Picker", icon: "palette", hint: "Theme", action: () => setTimeout(() => document.getElementById("theme-toggle-btn")?.click(), 30) },
         { label: "Toggle Live Background", icon: "sparkles", hint: "Motion", action: () => document.getElementById("motion-toggle-btn")?.click() },
         { label: "Switch Matrix / Constellation", icon: "terminal", hint: "Canvas", action: () => document.dispatchEvent(new CustomEvent("portfolio:matrix")) }
@@ -1098,53 +1094,6 @@ function showToast(message) {
     showToast._timer = setTimeout(() => {
         toast.classList.remove("show");
     }, 2400);
-}
-
-function markCopied(btn) {
-    if (!btn) return;
-    const originalHtml = btn.dataset.originalHtml || btn.innerHTML;
-    btn.dataset.originalHtml = originalHtml;
-    btn.classList.add("copied");
-    btn.innerHTML = `<i data-lucide="check" class="icon-inline"></i> Copied!`;
-    if (window.lucide) window.lucide.createIcons();
-    clearTimeout(btn._copyTimer);
-    btn._copyTimer = setTimeout(() => {
-        btn.classList.remove("copied");
-        btn.innerHTML = originalHtml;
-        if (window.lucide) window.lucide.createIcons();
-    }, 1500);
-}
-
-function initCopyEmail() {
-    const copyBtn = document.getElementById("copy-email-btn");
-    if (!copyBtn) return;
-
-    copyBtn.addEventListener("click", async () => {
-        const email = copyBtn.dataset.email || "kalawamkennedy@gmail.com";
-        try {
-            await navigator.clipboard.writeText(email);
-            markCopied(copyBtn);
-            showToast("Email copied to clipboard");
-        } catch {
-            showToast(email);
-        }
-    });
-}
-
-function initCopyPhone() {
-    const copyBtn = document.getElementById("copy-phone-btn");
-    if (!copyBtn) return;
-
-    copyBtn.addEventListener("click", async () => {
-        const phone = copyBtn.dataset.phone || "0745724768";
-        try {
-            await navigator.clipboard.writeText(phone);
-            markCopied(copyBtn);
-            showToast("Phone number copied to clipboard");
-        } catch {
-            showToast(phone);
-        }
-    });
 }
 
 function initContactForm() {
