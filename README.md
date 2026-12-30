@@ -6,7 +6,7 @@ A responsive personal portfolio website built with **HTML5, CSS3, Vanilla JavaSc
 
 ## ✨ Features
 
-- **10-Project Case-Study Showcase:** Highlights real-world builds (SokoHub, UniSIMS, Invoice & Receipt Generator, Flight-Ops, Art Gallery App, Meme Board, Hackathon Notes App, MobiKazi, Fulfill, LoanFlow) with metrics, challenges, and solutions in each modal.
+- **10-Project Case-Study Showcase:** Highlights real-world builds (SokoHub, UniSIMS, Invoice & Receipt Generator, Flight-Ops, Art Gallery App, Meme Board, Hackathon Notes App, MobiKazi, Fulfill, LoanFlow) with WebP previews, live GitHub Pages links for static apps, and metrics/challenges/solutions in each modal.
 - **Engineering Notes (`notes.html`):** Short architecture write-ups covering payment webhooks, Java concurrency, mobile auth, and 3NF database design.
 - **Interactive Filtering & Deep Linking:** Filter projects by category (`All`, `Full-Stack & Backend`, `Frontend & Tools`, `Academic / Team`) or search by keyword/tech stack (`?q=...`).
 - **4-Theme Switcher & Live Matrix Background:** Switch between **Cyber Aqua**, **Terminal Ops**, **Midnight Indigo**, and **Clean Light** with a theme-reactive `<canvas>` binary (`0`/`1` & `ktec`) Matrix Rain animation (switchable to Constellation via `Ctrl+K`), drifting CSS aurora orbs, and a navbar **Live/Static** motion toggle.
